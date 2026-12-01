@@ -979,3 +979,135 @@ Estado: no ejecutado al momento de preparar este registro.
 - Etapa 2: verificaciones de estructura, datos y seis comprobaciones de integridad realizadas; conteo final confirmado.
 - Pendiente: incorporar este registro, revisar rutas y privacidad de las evidencias, y ejecutar y verificar el segundo commit.
 - La etapa siguiente será la implementación de los endpoints REST mediante arrays en memoria.
+
+### Cierre de las etapas 1 y 2
+
+- Fecha: 1 de diciembre de 2026.
+- Commit: 4ae448a.
+- Mensaje: feat: add and validate PostgreSQL database schema.
+- Pruebas de integridad: 6 de 6 satisfactorias.
+- Registros finales: 3 autores y 3 publicaciones.
+- Evidencias visuales acumuladas: 16.
+- Estado posterior al commit: working tree clean.
+- Etapas 1 y 2: completadas.
+
+
+# ETAPA 3 — API REST mediante arrays en memoria
+
+## Interacción 04 — Implementación de endpoints
+
+**Fecha:** 1 de diciembre de 2026.
+
+**Objetivo:** implementar y verificar los once
+endpoints REST utilizando Node.js y Express.
+
+### 1. Prompt real enviado a ChatGPT
+
+Habiendo completado las etapas de planificación, implementación de los scripts SQL y verificación funcional de PostgreSQL de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 3.
+
+Necesito que actúes como desarrollador senior especializado en Node.js y Express y realices las siguientes actividades:
+
+1. Orienta la inicialización del proyecto Node.js mediante npm y la instalación de las dependencias necesarias.
+2. Implementa una arquitectura modular sencilla, separando la aplicación, el servidor, las rutas y los servicios.
+3. Define arrays en memoria utilizando los campos y datos iniciales establecidos en PostgreSQL.
+4. Implementa los cinco endpoints REST obligatorios de authors y los seis endpoints de posts.
+5. Utiliza métodos HTTP, respuestas JSON y códigos de estado coherentes.
+6. Incorpora las validaciones básicas necesarias para comprobar el funcionamiento de los endpoints y mantener la integridad de las relaciones.
+7. Verifica los once endpoints mediante solicitudes HTTP y comprueba sus resultados reales.
+8. Prepara la arquitectura para sustituir posteriormente los arrays por consultas SQL parametrizadas.
+9. Documenta las decisiones técnicas, implementaciones, pruebas, correcciones y commit correspondiente.
+
+Trabajaremos paso a paso, con instrucciones claras, evitando explicaciones repetitivas y complejidades innecesarias.
+
+La documentación de la Interacción 04 deberá ser concisa, incluyendo el prompt real, una síntesis de las respuestas, los resultados comprobados y aproximadamente cuatro o cinco evidencias visuales representativas.
+
+No dupliques innecesariamente en la documentación el código que ya estará disponible en los archivos del repositorio.
+
+No conectes todavía Express con PostgreSQL. Esa integración corresponde a la siguiente etapa.
+
+Mantengamos como objetivo el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando la eficiencia, la calidad técnica y el cumplimiento del alcance obligatorio.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT propuso una arquitectura modular utilizando Node.js,
+Express 5.3.0 y CommonJS, separando la configuración del
+servidor, las rutas, los servicios y los datos en memoria.
+
+### 3. Decisiones técnicas adoptadas
+
+- Separar app.js de server.js.
+- Implementar cinco endpoints de authors y seis de posts.
+- Utilizar arrays con los campos definidos en PostgreSQL.
+- Incorporar validaciones y manejo centralizado de errores.
+- Utilizar async/await para facilitar la futura integración SQL.
+- Impedir la eliminación de autores con publicaciones asociadas.
+- Mantener PostgreSQL independiente durante esta etapa.
+
+### 4. Implementación realizada
+
+- app.js
+- server.js
+- data/store.js
+- routes/authors.js
+- routes/posts.js
+- services/authorsService.js
+- services/postsService.js
+- package.json
+- package-lock.json
+
+### 5. Errores identificados y correcciones
+
+| Error | Corrección |
+|---|---|
+| PowerShell bloqueó npm.ps1 | Utilización de npm.cmd |
+| Código del servicio ubicado en routes | Traslado a services/authorsService.js |
+| Variable reservada $PID en las pruebas | Sustitución por $postId y reinicio del servidor |
+
+Los tres errores fueron corregidos y verificados.
+
+### 6. Pruebas y resultados reales
+
+Se realizaron comprobaciones mediante Node.js,
+Chrome, Invoke-WebRequest e Invoke-RestMethod.
+
+| Comprobación | Resultado |
+|---|---|
+| Endpoints implementados | 11/11 |
+| Endpoints comprobados mediante HTTP | 11/11 |
+| Pruebas negativas | 7/7 satisfactorias |
+| Respuestas HTTP exitosas | 200, 201 y 204 |
+| Respuestas HTTP de error | 400 y 404 |
+| Autores finales en memoria | 3 |
+| Publicaciones finales en memoria | 3 |
+
+Se verificaron las operaciones CRUD, las relaciones
+entre entidades, los identificadores automáticos,
+el valor inicial de published y las restricciones básicas.
+
+Las pruebas no modificaron PostgreSQL.
+
+### 7. Evidencias visuales
+
+- [01 - Instalación de Express](evidencias/etapa-03/01-instalacion-express.png)
+- [02 - Consulta de autores](evidencias/etapa-03/02-get-authors.png)
+- [03 - Consulta de publicaciones](evidencias/etapa-03/03-get-posts.png)
+- [04 - Pruebas CRUD](evidencias/etapa-03/04-pruebas-crud.png)
+- [05 - Pruebas negativas](evidencias/etapa-03/05-pruebas-negativas.png)
+
+### 8. Commit asociado
+
+Mensaje propuesto:
+
+`feat: implement and validate in-memory REST API`
+
+Identificador: pendiente.
+
+### 9. Estado de la etapa
+
+- Fecha: 1 de diciembre de 2026.
+- Implementación funcional: completada.
+- Pruebas HTTP manuales: satisfactorias.
+- Pruebas automatizadas: pendientes de su etapa correspondiente.
+- Documentación y commit: en proceso de cierre.
+
+---
