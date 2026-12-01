@@ -1096,11 +1096,12 @@ Las pruebas no modificaron PostgreSQL.
 
 ### 8. Commit asociado
 
-Mensaje propuesto:
+Mensaje del commit:
 
 `feat: implement and validate in-memory REST API`
 
-Identificador: pendiente.
+Identificador: c6059f4.
+Estado: commit ejecutado y verificado correctamente.
 
 ### 9. Estado de la etapa
 
@@ -1108,6 +1109,131 @@ Identificador: pendiente.
 - Implementación funcional: completada.
 - Pruebas HTTP manuales: satisfactorias.
 - Pruebas automatizadas: pendientes de su etapa correspondiente.
+- Documentación y commit: completados.
+
+---
+
+# ETAPA 4 — Conexión de Express con PostgreSQL
+
+## Interacción 05 — Configuración y verificación de la conexión
+
+Fecha: 1 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado las etapas 0, 1, 2 y 3 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 4, correspondiente a la conexión de Express con PostgreSQL.
+
+Actualmente contamos con Node.js, Express 5.3.0, una arquitectura modular basada en CommonJS, once endpoints REST comprobados mediante HTTP, siete pruebas negativas satisfactorias y una base de datos PostgreSQL 17 denominada miniblog.
+
+El tercer commit ha sido ejecutado y verificado con el identificador c6059f4.
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express y PostgreSQL y realices las siguientes actividades:
+
+1. Orienta la instalación del driver pg y las dependencias estrictamente necesarias.
+2. Configura las variables de entorno para establecer una conexión segura con PostgreSQL.
+3. Crea los archivos .env y .env.example, verificando que las credenciales reales estén excluidas de Git mediante .gitignore.
+4. Implementa un módulo independiente de conexión utilizando Pool de pg.
+5. Prepara la configuración para funcionar posteriormente en Railway, evitando incorporar credenciales directamente en el código.
+6. Verifica la conexión mediante consultas SQL de lectura, comprobando la base de datos activa, la versión de PostgreSQL y los registros existentes.
+7. Comprueba que Node.js pueda recuperar los tres autores y las tres publicaciones almacenadas en PostgreSQL.
+8. Incorpora un manejo básico de errores de conexión y una gestión adecuada de los recursos del pool.
+9. Conserva la arquitectura existente y el funcionamiento de los once endpoints en memoria hasta iniciar la siguiente etapa.
+10. Documenta las decisiones técnicas, comandos, implementaciones, pruebas, errores, correcciones y commit correspondiente.
+
+Trabajaremos paso a paso, revisando los resultados reales antes de continuar.
+
+Mantén las explicaciones claras, concisas y orientadas al aprendizaje. Evita tareas redundantes, dependencias innecesarias y modificaciones que no estén justificadas.
+
+Registra esta interacción como Interacción 05 en documentacion/uso-ia.md, incluyendo el prompt real, una síntesis de las respuestas y aproximadamente cuatro o cinco evidencias visuales representativas dentro de documentacion/evidencias/etapa-04/.
+
+No expongas contraseñas, cadenas de conexión ni otras credenciales en el repositorio, las capturas o la documentación.
+
+No consideres ninguna prueba exitosa hasta haber comprobado su ejecución.
+
+Todavía no sustituyas los arrays por consultas SQL en los once endpoints. Esa implementación corresponde a la Etapa 5.
+
+Mantengamos como objetivo alcanzar el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando la seguridad, la calidad técnica, la eficiencia y el cumplimiento del alcance obligatorio.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT orientó la instalación del driver pg, la configuración
+segura de variables de entorno y la implementación de un
+módulo independiente de conexión mediante Pool.
+
+### 3. Decisiones técnicas adoptadas
+
+- Utilizar pg 8.23.1.
+- Cargar variables de entorno mediante Node.js, sin dotenv.
+- Proteger las credenciales mediante .gitignore.
+- Incorporar .env.example como plantilla pública.
+- Configurar un Pool con un máximo de 10 conexiones.
+- Contemplar DATABASE_URL para el futuro despliegue.
+- Mantener los endpoints utilizando arrays en memoria.
+
+### 4. Implementación realizada
+
+Archivos creados:
+- db/pool.js
+- .env (privado, excluido de Git)
+- .env.example
+
+Archivos actualizados:
+- package.json
+- package-lock.json
+
+### 5. Pruebas y resultados reales
+
+| Comprobación | Resultado |
+|---|---|
+| Instalación de pg | Correcta |
+| Protección de credenciales en Git | Verificada |
+| Carga de variables de entorno | Correcta |
+| Acceso mediante psql | Exitoso |
+| Sintaxis de pool.js | Correcta |
+| Conexión desde Node.js | Exitosa |
+| Base de datos | miniblog |
+| Versión del servidor PostgreSQL | 17.12 |
+| Autores recuperados mediante SQL | 3 |
+| Publicaciones recuperadas mediante SQL | 3 |
+| Endpoints GET comprobados | 5/5 HTTP 200 |
+
+Se utilizaron consultas SQL de lectura y se cerró
+el Pool al finalizar las pruebas.
+
+No se modificaron los registros de PostgreSQL.
+
+### 6. Incidencias y verificaciones adicionales
+
+Se comprobó la contraseña mediante psql antes de
+configurar el archivo privado .env.
+
+No se registraron errores que impidieran la conexión
+desde Node.js.
+
+### 7. Evidencias visuales
+
+- [01 - Instalación de pg](evidencias/etapa-04/01-instalacion-pg.png)
+- [02 - Protección de credenciales](evidencias/etapa-04/02-proteccion-credenciales.png)
+- [03 - Conexión Node.js y PostgreSQL](evidencias/etapa-04/03-conexion-node-postgresql.png)
+- [04 - Recuperación de datos](evidencias/etapa-04/04-recuperacion-datos-postgresql.png)
+- [05 - Verificación de la API REST](evidencias/etapa-04/05-verificacion-api-rest.png)
+
+### 8. Commit asociado
+
+Mensaje propuesto:
+
+`feat: configure and validate PostgreSQL connection pool`
+
+Identificador: pendiente.
+
+### 9. Estado de la etapa
+
+- Fecha: 1 de diciembre de 2026.
+- Conexión con PostgreSQL: completada.
+- Pruebas de conexión y lectura SQL: satisfactorias.
+- Verificación básica de la API activa: satisfactoria.
+- Integración SQL de endpoints: pendiente para la Etapa 5.
+- Conexión en Railway: pendiente de despliegue.
 - Documentación y commit: en proceso de cierre.
 
 ---
