@@ -341,9 +341,15 @@ Se estableció la planificación técnica y se preparó el contenido inicial del
 
 ### 4.7. Pruebas y resultados
 
-No se ejecutaron nuevas pruebas de software durante esta interacción, debido a que corresponde a una etapa de planificación.
+No se ejecutaron pruebas de software debido a que esta etapa corresponde a la planificación.
 
-La revisión del contenido del archivo y la comprobación del estado del repositorio permanecen pendientes.
+Se verificó el estado del repositorio mediante Git.
+
+- Rama activa: main.
+- Archivos incorporados: 2.
+- Líneas incorporadas: 384.
+- Primer commit ejecutado satisfactoriamente.
+- Estado posterior al commit: working tree clean.
 
 ### 4.8. Correcciones aplicadas
 
@@ -351,16 +357,625 @@ Se sustituyó el cronograma distribuido por días por una estrategia de desarrol
 
 ### 4.9. Commit asociado
 
-**Mensaje propuesto:**
+**Mensaje:**
 
-`docs: initialize project planning and AI usage log`
+`docs:initialize project planning and AI usage log`
 
-**Identificador:** pendiente.
+**Identificador:** df57991.
 
-**Estado:** commit todavía no ejecutado.
+**Fecha:** 30 de noviembre de 2026.
+
+**Estado:** ejecutado y verificado correctamente.
 
 ### 4.10. Estado de la etapa
 
-Pendiente de verificar el registro inicial y realizar el primer commit.
+ETAPA 0 COMPLETADA.
+
+Planificación técnica establecida, documentación inicial
+preparada y primer commit verificado satisfactoriamente.
+
 
 ---
+
+
+# ETAPA 1 — Diseño e implementación del modelo de datos
+
+## Interacción 02 — Creación de los scripts SQL
+
+**Fecha:** 30 de noviembre de 2026.
+
+**Herramienta de IA:** ChatGPT.
+
+**Objetivo:** diseñar e implementar el modelo relacional
+y los scripts SQL de setup y seed para PostgreSQL 17.
+
+### 1. Prompt real enviado a ChatGPT
+
+Ahora seguimos la etapa1
+
+Habiendo completado la Etapa 0 de planificación y documentación inicial de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 1, correspondiente al diseño e implementación de los scripts SQL de setup y seed.
+
+Necesito que actúes como desarrollador senior especializado en PostgreSQL y realices las siguientes actividades:
+
+1. Analiza los requisitos del modelo relacional de las entidades authors y posts.
+2. Define los tipos de datos adecuados para cada campo, justificando su elección.
+3. Establece las claves primarias, la clave foránea, las restricciones NOT NULL, UNIQUE y los valores predeterminados necesarios.
+4. Analiza la política de eliminación de autores con publicaciones asociadas, garantizando la integridad referencial.
+5. Revisa las recomendaciones técnicas de la Etapa 0 antes de adoptarlas.
+6. Propón el contenido de los archivos db/setup.sql y db/seed.sql, respetando exclusivamente los campos solicitados por HENRY.
+7. Define datos iniciales que posteriormente permitan comprobar las operaciones CRUD, las relaciones entre entidades y las validaciones.
+8. Identifica posibles riesgos relacionados con la ejecución repetida de los scripts, la pérdida accidental de datos y las inconsistencias en PostgreSQL.
+9. Establece los criterios de aceptación que utilizaremos para verificar esta implementación antes del siguiente commit.
+
+Diferencia claramente los requisitos obligatorios de las decisiones técnicas propuestas.
+
+Trabajaremos con PostgreSQL 17. Evita complejidades innecesarias, funcionalidades fuera del alcance y operaciones destructivas injustificadas.
+
+Explícame el código y sus componentes para que pueda comprenderlo y escribirlo manualmente en Visual Studio Code.
+
+No avances todavía a Express ni a la implementación de los endpoints. Primero debemos completar los scripts SQL y posteriormente verificar su funcionamiento real en PostgreSQL.
+
+Recuerda que debemos documentar esta interacción, las decisiones adoptadas, la implementación efectiva, las pruebas reales y el commit correspondiente en documentacion/uso-ia.md.
+
+### 2. Respuesta de ChatGPT
+
+El siguiente contenido constituye una síntesis
+documentada de la respuesta real recibida.
+
+ChatGPT propuso diseñar dos tablas relacionadas:
+authors y posts, respetando exclusivamente los campos
+establecidos en los requisitos del proyecto.
+
+#### 2.1. Modelo de datos propuesto
+
+Tabla authors:
+
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY, IDENTITY |
+| name | TEXT | NOT NULL, CHECK |
+| email | TEXT | NOT NULL, UNIQUE, CHECK |
+| bio | TEXT | Opcional |
+| created_at | TIMESTAMPTZ | NOT NULL, DEFAULT NOW() |
+
+Tabla posts:
+
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY, IDENTITY |
+| author_id | INTEGER | FOREIGN KEY, NOT NULL |
+| title | TEXT | NOT NULL, CHECK |
+| content | TEXT | NOT NULL, CHECK |
+| published | BOOLEAN | NOT NULL, DEFAULT FALSE |
+| created_at | TIMESTAMPTZ | NOT NULL, DEFAULT NOW() |
+
+#### 2.2. Recomendaciones técnicas
+
+- INTEGER para los identificadores.
+- GENERATED ALWAYS AS IDENTITY para generar IDs.
+- TEXT para almacenar cadenas de texto.
+- BOOLEAN para representar el estado de publicación.
+- TIMESTAMPTZ para las fechas de creación.
+- PRIMARY KEY para ambas tablas.
+- FOREIGN KEY para relacionar posts con authors.
+- NOT NULL para los campos obligatorios.
+- UNIQUE para el email de los autores.
+- CHECK para impedir cadenas vacías o compuestas
+  exclusivamente por espacios en blanco.
+- DEFAULT FALSE para published.
+- DEFAULT NOW() para created_at.
+- ON DELETE RESTRICT para proteger las publicaciones
+  frente a eliminaciones accidentales de autores.
+- Índice sobre posts.author_id.
+- Transacciones mediante BEGIN y COMMIT.
+
+#### 2.3. Integridad referencial
+
+ChatGPT analizó las políticas de eliminación
+ON DELETE CASCADE, SET NULL y RESTRICT.
+
+Se recomendó ON DELETE RESTRICT para impedir que
+un autor con publicaciones asociadas pueda ser
+eliminado accidentalmente.
+
+#### 2.4. Scripts propuestos
+
+- db/setup.sql: creación de tablas, restricciones
+  e índice.
+- db/seed.sql: inserción de tres autores ficticios
+  y tres publicaciones relacionadas.
+
+Se propuso utilizar INNER JOIN para obtener los
+identificadores de los autores mediante sus emails,
+evitando depender de identificadores fijos.
+
+#### 2.5. Datos iniciales
+
+| Autor | Publicaciones |
+|---|---|
+| Ana Torres | 2 |
+| Carlos Mendoza | 1 |
+| Laura Ruiz | 0 |
+
+Se establecieron dos publicaciones con estado TRUE
+y una publicación con estado FALSE.
+
+Laura Ruiz tiene una biografía con valor NULL.
+
+Estos datos permitirán comprobar posteriormente
+operaciones CRUD, relaciones, campos opcionales
+y estados de publicación.
+
+#### 2.6. Riesgos identificados
+
+- Pérdida accidental de datos.
+- Duplicidad de emails.
+- Publicaciones asociadas a autores inexistentes.
+- Eliminación de autores con publicaciones.
+- Dependencia de identificadores fijos.
+- Ejecución repetida de los scripts.
+
+Se recomendó evitar instrucciones destructivas
+como DROP TABLE y TRUNCATE TABLE.
+
+Los scripts están destinados a inicializar una
+base de datos nueva. No están diseñados como
+migraciones ni como scripts idempotentes.
+
+#### 2.7. Referencias técnicas
+
+Documentación oficial de PostgreSQL 17:
+
+- https://www.postgresql.org/docs/17/ddl-identity-columns.html
+- https://www.postgresql.org/docs/17/ddl-constraints.html
+- https://www.postgresql.org/docs/17/sql-createtable.html
+
+#### 2.8. Criterios de aceptación
+
+- Creación correcta de ambas tablas.
+- Generación automática de identificadores.
+- Funcionamiento de claves primarias y foránea.
+- Validación de restricciones.
+- Funcionamiento de valores predeterminados.
+- Inserción de los datos iniciales.
+- Verificación de la relación mediante JOIN.
+- Comprobación de la persistencia.
+- Protección de la integridad referencial.
+- Comprobación del comportamiento ante ejecuciones
+  repetidas de los scripts.
+
+### 3. Análisis y decisiones del estudiante
+
+Se revisaron las recomendaciones técnicas de ChatGPT
+y se incorporaron al diseño del modelo relacional.
+
+Se adoptaron las restricciones de integridad,
+la generación automática de identificadores,
+el uso de transacciones y la política ON DELETE RESTRICT.
+
+Durante la implementación se solicitaron explicaciones
+sobre instrucciones SQL que todavía no eran familiares.
+
+### 4. Implementación realizada
+
+Se crearon los siguientes archivos:
+
+- db/setup.sql
+- db/seed.sql
+
+La implementación combinó escritura manual
+e incorporación de fragmentos de código sugeridos
+por ChatGPT.
+
+Los archivos contienen el modelo relacional y los
+datos iniciales definidos durante esta interacción.
+
+### 5. Pruebas y resultados
+
+Se verificó la estructura de carpetas del proyecto
+mediante el comando tree /F.
+
+Se realizó una revisión visual de ambos scripts
+mediante capturas de Visual Studio Code, comprobando
+las instrucciones, restricciones, paréntesis,
+comas y relaciones entre entidades.
+
+No se identificaron errores en el código visible.
+
+La ejecución y validación funcional en PostgreSQL 17
+permanece pendiente y corresponde a la Etapa 2.
+
+### 6. Correcciones aplicadas
+
+Se detectó que la carpeta db había sido creada
+inicialmente dentro de documentacion.
+
+Se corrigió su ubicación mediante el comando:
+
+Move-Item -Path .\documentacion\db -Destination .\
+
+Posteriormente, se verificó la estructura del
+proyecto mediante el comando tree /F.
+
+También se comprobó la presencia de las comas
+en las líneas 11 y 21 de setup.sql y en la línea 50
+de seed.sql.
+
+No fue necesario corregir estas instrucciones SQL.
+
+### 7. Commit asociado
+
+**Mensaje propuesto:**
+
+feat: add PostgreSQL setup and seed scripts
+
+**Identificador:** pendiente.
+
+**Estado:** no ejecutado.
+
+El commit se realizará después de comprobar
+el funcionamiento de ambos scripts en PostgreSQL.
+
+### 8. Estado de la etapa
+
+Implementación de los scripts SQL completada.
+
+Revisión visual realizada satisfactoriamente.
+
+Validación funcional y commit pendientes.
+
+---
+
+
+ETAPA 2 — Verificación funcional de PostgreSQL
+Interacción 03 — Validación del modelo relacional
+Fecha: 30 de noviembre al 1 de diciembre de 2026 (hora local).
+
+Herramienta de IA: ChatGPT.
+
+Objetivo: verificar la ejecución de los scripts SQL, la estructura, los datos iniciales, las relaciones y el comportamiento de las restricciones de integridad en PostgreSQL 17, conservando evidencias reales del proceso.
+1. Prompt real enviado a ChatGPT
+Vamos a iniciar la etapa2
+
+Habiendo completado la escritura y revisión visual de los archivos db/setup.sql y db/seed.sql de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 2, correspondiente a la verificación funcional del modelo relacional en PostgreSQL 17.
+
+Necesito que actúes como desarrollador senior especializado en PostgreSQL y realices las siguientes actividades:
+1. Oriéntame en la creación de una base de datos independiente denominada miniblog mediante pgAdmin 4.
+2. Indícame cómo ejecutar correctamente los archivos setup.sql y seed.sql, verificando los resultados de cada ejecución.
+3. Establece consultas SQL para comprobar la estructura de las tablas, sus tipos de datos, claves primarias, clave foránea, restricciones e índice.
+4. Verifica la inserción de los tres autores y las tres publicaciones iniciales.
+5. Propón consultas JOIN para comprobar la relación de uno a muchos entre autores y publicaciones.
+6. Diseña pruebas positivas y negativas que permitan comprobar las restricciones NOT NULL, UNIQUE, CHECK, FOREIGN KEY y ON DELETE RESTRICT.
+7. Comprueba el funcionamiento de los identificadores automáticos y los valores predeterminados de published y created_at.
+8. Evalúa el comportamiento de los scripts ante ejecuciones repetidas, evitando la pérdida accidental de información.
+9. Utiliza transacciones y ROLLBACK cuando corresponda para evitar que las pruebas alteren permanentemente los datos iniciales.
+10. Establece los criterios de aceptación necesarios para comprobar la persistencia, consistencia e integridad de los datos.
+11. Oriéntame en la documentación de los resultados reales y la preparación del segundo commit.
+12. Establece una estructura organizada para almacenar las evidencias visuales de cada etapa del proyecto.
+13. Indícame durante cada actividad cuándo debo realizar una captura de pantalla, cómo nombrarla, dónde guardarla y cómo incorporarla al registro de uso de IA.
+14. Revisemos las capturas reales disponibles de las etapas 0 y 1 para incorporarlas a la documentación sin fabricar evidencias ni repetir innecesariamente actividades ya realizadas.
+Trabajaremos paso a paso. Proporciona únicamente las instrucciones correspondientes a cada paso y revisa mis resultados antes de continuar con el siguiente.
+
+Explica las instrucciones SQL que utilicemos para que pueda comprender su funcionamiento y finalidad.
+
+No consideres ninguna prueba exitosa hasta que haya sido ejecutada y verificada.
+
+Desde el inicio, debemos registrar esta interacción como Interacción 03 en documentacion/uso-ia.md.
+
+La documentación deberá incluir:
+- Prompts reales enviados a ChatGPT.
+- Respuestas reales o síntesis expresamente identificadas.
+- Análisis y decisiones del estudiante.
+- Implementaciones realizadas.
+- Capturas de pantalla reales del proceso.
+- Comandos ejecutados.
+- Pruebas y resultados obtenidos.
+- Errores identificados.
+- Correcciones aplicadas.
+- Commits realizados y verificados.
+Las evidencias visuales deberán organizarse por etapas dentro de documentacion/evidencias/ y vincularse mediante rutas relativas desde uso-ia.md.
+
+No debemos fabricar evidencias, exponer credenciales ni registrar resultados que no hayan sido comprobados.
+
+Recuerda que nuestro objetivo es alcanzar el nivel EXCELENTE en las seis categorías de la rúbrica de HENRY, especialmente en esta etapa la categoría de Modelado y Persistencia en PostgreSQL.
+
+Debemos avanzar con eficiencia, evitando tareas redundantes y complejidades innecesarias.
+
+No avances todavía a Express ni a la implementación de los endpoints. Primero debemos verificar completamente el funcionamiento de nuestra base de datos.
+2. Respuesta de ChatGPT
+Síntesis retrospectiva de las respuestas reales de esta interacción; no es una transcripción literal íntegra.
+
+ChatGPT orientó la verificación paso a paso mediante pgAdmin 4 y PostgreSQL 17. Propuso organizar las capturas por etapa, crear una base de datos independiente, verificar la conexión antes de ejecutar los scripts y comprobar los resultados mediante consultas de lectura.
+
+Se recomendó ejecutar primero setup.sql y después seed.sql, sin repetirlos innecesariamente. Para verificar los datos se utilizaron COUNT(*) y LEFT JOIN. Para inspeccionar la estructura se utilizaron information_schema.columns, pg_constraint y pg_indexes.
+
+Se explicó que TRUE indica una publicación marcada como publicada, FALSE una publicación existente no publicada y NULL en el resultado del LEFT JOIN la ausencia de una publicación asociada. Se aclaró que la publicación no publicada sí está almacenada. También se explicó la diferencia entre ejecutar repetidamente consultas de lectura y operaciones de escritura.
+
+Para comprobar el comportamiento de las restricciones, ChatGPT propuso un bloque PL/pgSQL con una transacción, captura de errores esperados y ROLLBACK. Se aclaró que la reversión no necesariamente restaura los valores consumidos de las secuencias de identidad.
+
+Se distinguió entre estas comprobaciones de PostgreSQL y las pruebas automatizadas de la API que se implementarán en una etapa posterior. La verificación de catálogos internos y de índices fue una recomendación técnica adicional, no un requisito individual de la rúbrica confirmado independientemente.
+3. Análisis y decisiones del estudiante
+El estudiante ejecutó las instrucciones en su entorno local, remitió capturas para comprobar los resultados y solicitó explicaciones sobre las consultas y su finalidad.
+
+Se acordó avanzar por pasos, conservar aproximadamente cuatro o cinco capturas representativas por etapa, sin establecer un límite rígido, y registrar las demás comprobaciones mediante texto. Se conservó excepcionalmente una sexta captura en la Etapa 2 por su valor como evidencia del funcionamiento de las restricciones.
+
+Extractos literales de consultas y decisiones del estudiante:
+Sera que muchas evidencias, podria ser 4 o 5 por etapa?
+
+Pero como existe de ANA Primeros pasos y no esta registrada o grabada o incluida?
+
+Que pasa si varias veces ejecuto f5 o el tringulito
+
+Toda esta info pruebas lo solicita en el entregabe o cual es el objeto de eso
+
+A partir de estas consultas se aclararon los conceptos de publicación, persistencia, ejecución SQL y alcance de las verificaciones, y se agruparon las pruebas de integridad en un solo bloque para reducir tareas redundantes.
+4. Implementación realizada y comandos utilizados
+- Se incorporaron las capturas reales de las etapas 0 y 1 al repositorio.
+- Se creó la base de datos miniblog mediante pgAdmin 4.
+- Se abrió Query Tool conectado a miniblog con el usuario postgres.
+- Se ejecutaron los archivos db/setup.sql y db/seed.sql previamente implementados.
+- Se realizaron las consultas y pruebas de integridad descritas a continuación.
+- No se desarrollaron endpoints ni se incorporó Express durante esta etapa.
+Las siguientes consultas reproducen las instrucciones utilizadas, con formato normalizado para su lectura.
+4.1. Comprobación de conexión
+SELECT current_database() AS base_de_datos,
+       current_user AS usuario;
+4.2. Conteo de registros inicial y final
+SELECT
+    (SELECT COUNT(*) FROM authors) AS total_autores,
+    (SELECT COUNT(*) FROM posts) AS total_publicaciones;
+4.3. Relación entre autores y publicaciones
+SELECT
+    a.id,
+    a.name,
+    p.title,
+    p.published
+FROM authors AS a
+LEFT JOIN posts AS p
+    ON a.id = p.author_id
+ORDER BY a.id, p.id;
+4.4. Estructura de las tablas
+SELECT
+    table_name,
+    column_name,
+    data_type,
+    is_nullable,
+    column_default,
+    is_identity
+FROM information_schema.columns
+WHERE table_schema = 'public'
+    AND table_name IN ('authors', 'posts')
+ORDER BY table_name, ordinal_position;
+4.5. Restricciones de integridad
+SELECT
+    conrelid::regclass AS tabla,
+    conname AS restriccion,
+    pg_get_constraintdef(oid) AS definicion
+FROM pg_constraint
+WHERE conrelid IN (
+    'public.authors'::regclass,
+    'public.posts'::regclass
+)
+ORDER BY tabla, restriccion;
+4.6. Índices
+SELECT
+    tablename,
+    indexname,
+    indexdef
+FROM pg_indexes
+WHERE schemaname = 'public'
+    AND tablename IN ('authors', 'posts')
+ORDER BY tablename, indexname;
+4.7. Bloque de pruebas de integridad
+Código propuesto por ChatGPT y ejecutado por el estudiante en pgAdmin, con resultados comprobados mediante los seis mensajes OK y ROLLBACK de la captura correspondiente:
+BEGIN;
+
+DO $$
+DECLARE
+    autor_prueba authors%ROWTYPE;
+    post_prueba posts%ROWTYPE;
+BEGIN
+    -- Prueba 1: datos validos y valores automaticos
+    INSERT INTO authors (name, email)
+    VALUES ('Autor de prueba', 'prueba@example.com')
+    RETURNING * INTO autor_prueba;
+
+    INSERT INTO posts (author_id, title, content)
+    VALUES (autor_prueba.id, 'Titulo de prueba', 'Contenido de prueba')
+    RETURNING * INTO post_prueba;
+
+    IF autor_prueba.id IS NULL
+        OR post_prueba.id IS NULL
+        OR autor_prueba.created_at IS NULL
+        OR post_prueba.created_at IS NULL
+        OR post_prueba.published IS DISTINCT FROM FALSE
+    THEN
+        RAISE EXCEPTION 'FALLO: valores automaticos';
+    END IF;
+
+    RAISE NOTICE 'OK 1: datos validos y valores automaticos';
+
+    -- Prueba 2: nombre nulo
+    BEGIN
+        INSERT INTO authors (name, email)
+        VALUES (NULL, 'nulo@example.com');
+        RAISE EXCEPTION 'FALLO: nombre nulo aceptado';
+    EXCEPTION
+        WHEN not_null_violation THEN
+            RAISE NOTICE 'OK 2: nombre nulo rechazado';
+    END;
+
+    -- Prueba 3: nombre vacio
+    BEGIN
+        INSERT INTO authors (name, email)
+        VALUES ('   ', 'vacio@example.com');
+        RAISE EXCEPTION 'FALLO: nombre vacio aceptado';
+    EXCEPTION
+        WHEN check_violation THEN
+            RAISE NOTICE 'OK 3: nombre vacio rechazado';
+    END;
+
+    -- Prueba 4: email duplicado
+    BEGIN
+        INSERT INTO authors (name, email)
+        VALUES ('Autor duplicado', 'ana@example.com');
+        RAISE EXCEPTION 'FALLO: email duplicado aceptado';
+    EXCEPTION
+        WHEN unique_violation THEN
+            RAISE NOTICE 'OK 4: email duplicado rechazado';
+    END;
+
+    -- Prueba 5: autor inexistente
+    BEGIN
+        INSERT INTO posts (author_id, title, content)
+        VALUES (-1, 'Prueba', 'Contenido');
+        RAISE EXCEPTION 'FALLO: autor inexistente aceptado';
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            RAISE NOTICE 'OK 5: autor inexistente rechazado';
+    END;
+
+    -- Prueba 6: eliminar autor con publicaciones
+    BEGIN
+        DELETE FROM authors
+        WHERE email = 'ana@example.com';
+        RAISE EXCEPTION 'FALLO: eliminacion no bloqueada';
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            RAISE NOTICE 'OK 6: eliminacion de autor bloqueada';
+    END;
+END;
+$$;
+
+ROLLBACK;
+5. Pruebas y resultados reales
+Los resultados siguientes se verificaron mediante capturas remitidas por el estudiante. Los tiempos corresponden a las ejecuciones observadas, no a mediciones de rendimiento sistemáticas.
+Verificación	Resultado observado	Tiempo
+Conexión	Base miniblog, usuario postgres	42 ms
+setup.sql	COMMIT satisfactorio	41 ms
+Tablas	authors y posts en public	—
+seed.sql	COMMIT satisfactorio	32 ms
+Conteo inicial	3 autores, 3 publicaciones	40 ms
+LEFT JOIN	4 filas, incluyendo un autor sin publicaciones	47 ms
+Estructura	11 campos	57 ms
+Restricciones	8 restricciones existentes	58 ms
+Índices	4 índices existentes	54 ms
+Bloque de integridad	6 mensajes OK y ROLLBACK	30 ms
+Conteo final	3 autores, 3 publicaciones	36 ms
+
+
+5.1. Datos y relación 1:N
+ID de autor	Autor	Título	published
+1	Ana Torres	Primeros pasos con Express	false
+1	Ana Torres	Introduccion a node.js	true
+2	Carlos Mendoza	Fundamentos de PostgreSQL	true
+3	Laura Ruiz	NULL	NULL
+
+
+El resultado confirma la existencia de dos publicaciones asociadas a Ana, una a Carlos y ninguna a Laura. El orden observado responde a los identificadores reales de las publicaciones. Los valores NULL de la última fila son producto del LEFT JOIN y no representan un post almacenado.
+5.2. Estructura de datos
+Tabla	Campo	Tipo	Admite NULL	Valor predeterminado	Identity
+authors	id	integer	NO	—	YES
+authors	name	text	NO	—	NO
+authors	email	text	NO	—	NO
+authors	bio	text	YES	—	NO
+authors	created_at	timestamp with time zone	NO	now()	NO
+posts	id	integer	NO	—	YES
+posts	author_id	integer	NO	—	NO
+posts	title	text	NO	—	NO
+posts	content	text	NO	—	NO
+posts	published	boolean	NO	false	NO
+posts	created_at	timestamp with time zone	NO	now()	NO
+
+
+5.3. Restricciones e índices
+Se observaron dos claves primarias, una clave foránea, una restricción UNIQUE y cuatro restricciones CHECK. Las restricciones NOT NULL se verificaron en la consulta de estructura.
+Restricción	Función
+authors_email_check	Email no vacío ni compuesto solo por espacios
+authors_email_key	Unicidad del email
+authors_name_check	Nombre no vacío ni compuesto solo por espacios
+authors_pkey	Clave primaria
+fk_posts_author	FK de posts.author_id a authors.id; política RESTRICT comprobada por la prueba de eliminación
+posts_content_check	Contenido no vacío ni compuesto solo por espacios
+posts_pkey	Clave primaria
+posts_title_check	Título no vacío ni compuesto solo por espacios
+
+
+Índices comprobados: authors_email_key, authors_pkey, idx_posts_author_id y posts_pkey. Los cuatro utilizan B-tree; tres son únicos y el índice sobre posts.author_id es no único.
+5.4. Pruebas positivas y negativas
+Nº	Prueba	Resultado
+1	Inserción válida y valores automáticos	OK
+2	Nombre nulo	Rechazado por NOT NULL
+3	Nombre compuesto por espacios	Rechazado por CHECK
+4	Email duplicado	Rechazado por UNIQUE
+5	Publicación con autor inexistente	Rechazada por FOREIGN KEY
+6	Eliminación de autor con publicaciones	Rechazada por integridad referencial
+
+
+Mensajes observados en pgAdmin:
+NOTICE: OK 1: datos validos y valores automaticos
+NOTICE: OK 2: nombre nulo rechazado
+NOTICE: OK 3: nombre vacio rechazado
+NOTICE: OK 4: email duplicado rechazado
+NOTICE: OK 5: autor inexistente rechazado
+NOTICE: OK 6: eliminacion de autor bloqueada
+ROLLBACK
+Resultado: 6 de 6 comprobaciones satisfactorias. Son comprobaciones SQL, no las pruebas automatizadas HTTP ejecutables mediante npm que exige la rúbrica.
+5.5. Persistencia y alcance de la validación
+Después de confirmar ambos scripts mediante COMMIT, los datos fueron consultados desde otro Query Tool. Tras el bloque de pruebas y ROLLBACK, el conteo volvió a mostrar tres autores y tres publicaciones. No quedaron registros adicionales según ese conteo.
+
+No se reinició el servidor para comprobar persistencia tras un reinicio. Tampoco se ejecutaron deliberadamente por segunda vez setup.sql y seed.sql: se analizó que, con las tablas y autores iniciales existentes, el primero produciría un error de objeto existente y el segundo uno de unicidad. No se presenta ese comportamiento previsto como resultado de una prueba realizada. Los contadores de identidad pueden avanzar aun cuando se reviertan las inserciones.
+
+Las restricciones CHECK de email, título y contenido se comprobaron en el catálogo, pero no se ensayaron individualmente con inserciones inválidas en este bloque. La validación de formato de email y demás casos de entrada de la API se abordará posteriormente.
+6. Correcciones aplicadas
+Las seis imágenes correspondientes a la Etapa 1 habían quedado ubicadas en etapa-02. Se corrigió su ubicación mediante PowerShell:
+Move-Item -Path .\documentacion\evidencias\etapa-02\*.png -Destination .\documentacion\evidencias\etapa-01\
+tree /F
+La captura posterior confirmó cuatro imágenes en etapa-00, seis en etapa-01 y la carpeta etapa-02 inicialmente vacía.
+
+Asimismo, se detectó que el editor SQL inicialmente abierto seguía conectado a postgres, aunque miniblog estaba seleccionada en el explorador. Se abrió un nuevo Query Tool y se verificó la conexión antes de ejecutar los scripts. No se observó ningún error de ejecución de setup.sql, seed.sql ni del bloque de integridad.
+7. Evidencias visuales reales
+Las rutas son relativas a documentacion/uso-ia.md. Las capturas fueron recuperadas de las interacciones reales y algunas fueron recortadas para reducir información ajena al proyecto; no se modificaron los resultados técnicos. Deben revisarse antes de publicar el repositorio para evitar exponer información personal o credenciales.
+Etapa 0 — Evidencias recuperadas (4)
+- [Corrección de la fecha de entrega](evidencias/etapa-00/01-correccion-fecha-entrega.png)
+- [Estado inicial de Git](evidencias/etapa-00/02-git-status-inicial.png)
+- [Archivos preparados para el commit](evidencias/etapa-00/03-archivos-preparados.png)
+- [Primer commit df57991](evidencias/etapa-00/04-primer-commit-df57991.png)
+Etapa 1 — Evidencias recuperadas (6)
+- [Ubicación inicial de db](evidencias/etapa-01/01-ubicacion-inicial-db.png)
+- [Corrección de la ubicación](evidencias/etapa-01/02-correccion-ubicacion-db.png)
+- [Implementación de setup.sql](evidencias/etapa-01/03-setup-sql.png)
+- [Revisión de setup.sql](evidencias/etapa-01/04-revision-setup-sql.png)
+- [Implementación de seed.sql: autores](evidencias/etapa-01/05-seed-autores.png)
+- [Implementación de seed.sql: publicaciones](evidencias/etapa-01/06-seed-publicaciones.png)
+Etapa 2 — Evidencias de validación (6)
+Evidencia 01 — Creación de la base de datos
+
+Evidencia 02 — Verificación de la conexión
+
+Evidencia 03 — Ejecución de setup.sql
+
+Evidencia 04 — Tablas creadas
+
+Evidencia 05 — Relación autores y publicaciones
+
+Evidencia 06 — Pruebas de integridad
+
+Total de evidencias incorporadas y observadas en el proyecto: 16. No se guardaron imágenes adicionales para cada consulta de lectura; sus resultados están registrados en el apartado 5.
+8. Commit asociado
+Último commit verificado: df57991 (Etapa 0).
+
+Mensaje propuesto para el segundo commit:
+
+feat: add PostgreSQL setup and seed scripts
+
+Este commit incluirá los scripts validados, la documentación actualizada y las evidencias revisadas de las etapas 0 a 2.
+
+Identificador: pendiente.
+
+Estado: no ejecutado al momento de preparar este registro.
+9. Estado de la etapa
+- Etapa 1: scripts SQL implementados y ejecutados satisfactoriamente.
+- Etapa 2: verificaciones de estructura, datos y seis comprobaciones de integridad realizadas; conteo final confirmado.
+- Pendiente: incorporar este registro, revisar rutas y privacidad de las evidencias, y ejecutar y verificar el segundo commit.
+- La etapa siguiente será la implementación de los endpoints REST mediante arrays en memoria.
