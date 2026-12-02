@@ -1817,11 +1817,11 @@ necesariamente el 100 % de cobertura del codigo.
 
 ### 11. Commit asociado
 
-Mensaje propuesto:
+Mensaje del commit:
 
 `test: add automated unit and integration tests`
 
-Identificador: pendiente.
+Identificador:  1c1fe42.
 
 ### 12. Estado de la etapa
 
@@ -1831,8 +1831,311 @@ Identificador: pendiente.
 - Suite automatizada: 28/28 pruebas aprobadas.
 - Aislamiento e integridad: comprobados.
 - Evidencias visuales: 5/5.
-- Documentacion y commit: en proceso de cierre.
+- Documentacion y commit: completados.
 - OpenAPI y README: pendientes para la Etapa 8.
 - Despliegue: pendiente para la Etapa 9.
+---
+
+# ETAPA 8 — Documentación OpenAPI y README
+
+## Interacción 09 — Documentación técnica de la API
+
+Fecha: 2 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado las etapas 0, 1, 2, 3, 4, 5, 6 y 7 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 8, correspondiente a la documentación técnica de la API mediante OpenAPI y la elaboración del README.md.
+
+Actualmente contamos con Node.js, Express 5.3.0, pg 8.23.1, PostgreSQL 17.12, Vitest 5.1.2, Supertest 7.3.2 y una arquitectura modular basada en CommonJS.
+
+El proyecto cuenta con los siguientes resultados comprobados:
+- Once endpoints REST funcionales: cinco de autores y seis de publicaciones.
+- Operaciones CRUD mediante consultas SQL reales y parametrizadas.
+- Modelo relacional con claves primarias, claves foráneas, restricciones e índices.
+- Validaciones de entrada y manejo global de errores.
+- Consultas relacionadas mediante LEFT JOIN.
+- Persistencia de datos después de reiniciar el servidor.
+- Ocho pruebas unitarias aprobadas.
+- Veinte pruebas de integración aprobadas.
+- Suite completa de 28 pruebas automatizadas ejecutadas satisfactoriamente mediante npm test, con código de salida 0.
+- Base de datos de pruebas independiente denominada miniblog_test.
+- Conservación de los tres autores y tres publicaciones originales en la base principal miniblog.
+- Credenciales protegidas mediante variables de entorno y .gitignore.
+- Documentación progresiva del uso de inteligencia artificial y evidencias visuales reales.
+El séptimo commit ha sido ejecutado y verificado con el identificador 1c1fe42.
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express, PostgreSQL, APIs REST, OpenAPI, Swagger y documentación técnica de software, y realices las siguientes actividades:
+1. Revisa la consigna, los requisitos y las seis categorías de evaluación de HENRY, prestando especial atención a los criterios correspondientes a la documentación técnica.
+2. Revisa la arquitectura, los archivos existentes, las rutas, los servicios, el modelo relacional, las validaciones, las respuestas JSON y los scripts disponibles en package.json antes de elaborar la documentación.
+3. Define una estrategia breve para implementar OpenAPI y README.md, diferenciando los requisitos obligatorios de HENRY de las recomendaciones adicionales de calidad técnica.
+4. Evalúa la versión de OpenAPI y las herramientas necesarias para documentar y visualizar nuestra API, verificando su compatibilidad con Express y CommonJS.
+5. Implementa una especificación OpenAPI válida que documente los once endpoints REST existentes:
+   Autores:
+   - GET /authors
+   - GET /authors/{id}
+   - POST /authors
+   - PUT /authors/{id}
+   - DELETE /authors/{id}
+   Publicaciones:
+   - GET /posts
+   - GET /posts/{id}
+   - GET /posts/author/{authorId}
+   - POST /posts
+   - PUT /posts/{id}
+   - DELETE /posts/{id}
+6. Documenta los parámetros de ruta, los cuerpos de las solicitudes, los campos obligatorios y opcionales, los tipos de datos, las restricciones, los valores predeterminados y las estructuras de respuesta.
+7. Define esquemas reutilizables para autores, publicaciones, solicitudes y respuestas de error mediante components/schemas, evitando duplicaciones innecesarias.
+8. Documenta correctamente las respuestas HTTP 200, 201, 204, 400, 404, 413, 415 y 500 únicamente donde corresponda al comportamiento real de la aplicación.
+9. Incluye ejemplos JSON coherentes con los campos, las validaciones y el modelo relacional implementado.
+10. Documenta la consulta de publicaciones por autor, incluyendo la estructura del autor relacionado, el comportamiento cuando no tiene publicaciones y la respuesta cuando el autor no existe.
+11. Implementa una interfaz interactiva mediante Swagger UI, si corresponde a la consigna o aporta valor técnico justificado, conservando los once endpoints funcionales.
+12. Verifica la validez de la especificación OpenAPI y comprueba que la documentación coincida con el comportamiento real de la API mediante solicitudes representativas.
+13. Elabora un README.md profesional, claro, completo y reproducible, que incluya:
+- Nombre y descripción del proyecto.
+- Objetivo y alcance funcional.
+- Tecnologías utilizadas.
+- Arquitectura y estructura de carpetas.
+- Modelo de datos y relaciones entre autores y publicaciones.
+- Requisitos previos de instalación.
+- Instalación de dependencias.
+- Configuración de las variables de entorno.
+- Creación de la base de datos miniblog.
+- Ejecución de db/setup.sql y db/seed.sql.
+- Instrucciones para iniciar la aplicación localmente.
+- Tabla de los once endpoints REST.
+- Ejemplos representativos de solicitudes y respuestas.
+- Validaciones, manejo de errores y seguridad.
+- Acceso a la documentación OpenAPI y Swagger UI, según corresponda.
+- Creación y configuración de miniblog_test.
+- Configuración segura del archivo .env.test.
+- Instrucciones para ejecutar las pruebas unitarias, de integración y la suite completa.
+- Resultados reales de las 28 pruebas automatizadas.
+- Enlace relativo a documentacion/uso-ia.md.
+- Autoría y contexto académico del proyecto.
+- Estado del despliegue.
+14. Comprueba que las instrucciones del README permitan a otro desarrollador o evaluador configurar, ejecutar y probar el proyecto desde un repositorio recién clonado.
+15. Mantén diferenciados README.md y documentacion/uso-ia.md. El README debe explicar el proyecto y su utilización, mientras que uso-ia.md debe registrar el proceso real de colaboración con inteligencia artificial.
+16. Prepara la documentación para el posterior despliegue en Railway, sin inventar URLs públicas ni presentar como realizado un despliegue que todavía está pendiente.
+17. Evita exponer contraseñas, cadenas de conexión, credenciales, información interna o datos sensibles en la documentación y los ejemplos.
+18. Ejecuta nuevamente las 28 pruebas automatizadas mediante npm test para comprobar que la incorporación de la documentación no afecte el funcionamiento de la API.
+19. Conserva los tres autores y las tres publicaciones originales. Elimina únicamente los registros temporales que pudieran generarse durante las verificaciones.
+20. Revisa los cambios mediante git diff --check y git diff --cached --check antes de ejecutar el octavo commit.
+21. Documenta las decisiones técnicas, implementaciones, verificaciones, resultados, errores, correcciones y commit correspondiente.
+Trabajaremos paso a paso, revisando los resultados reales antes de continuar.
+
+Antes de modificar cualquier archivo, presenta una estrategia breve que indique:
+- Requisitos de documentación establecidos por HENRY.
+- Herramientas y dependencias necesarias.
+- Archivos que debemos crear o modificar.
+- Estructura de la especificación OpenAPI.
+- Estructura del README.md.
+- Procedimiento de validación y comprobación.
+No inventes campos, rutas, funcionalidades, requisitos, códigos de respuesta ni resultados que no correspondan al comportamiento real de nuestra aplicación.
+
+Evita modificar innecesariamente los servicios, las rutas, el modelo relacional y las pruebas automatizadas que ya funcionan correctamente.
+
+Mantén las explicaciones claras, concisas y orientadas al aprendizaje, priorizando la eficiencia, la precisión técnica y la calidad de la documentación.
+
+Registra esta interacción como Interacción 09 en documentacion/uso-ia.md, incluyendo el prompt real, una síntesis de las respuestas, las decisiones adoptadas, los resultados comprobados y aproximadamente cuatro o cinco evidencias visuales representativas dentro de documentacion/evidencias/etapa-08/.
+
+Las evidencias visuales deberán incorporarse progresivamente durante la implementación y las verificaciones reales, no solamente al finalizar la etapa.
+
+No dupliques innecesariamente el código disponible en el repositorio.
+
+No fabriques evidencias ni consideres ninguna prueba exitosa hasta haber comprobado su ejecución.
+
+Mantén el despliegue en Railway, la verificación pública de la API y la incorporación de la URL definitiva para la Etapa 9.
+
+Mantengamos como objetivo alcanzar el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando el cumplimiento del alcance obligatorio, la precisión de la documentación, la seguridad, la reproducibilidad y la calidad técnica del proyecto.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT propuso una estrategia de documentacion
+tecnica basada en OpenAPI 3.0.3, Swagger UI Express
+y un README reproducible.
+
+Se revisaron las capturas oficiales de la consigna,
+el entregable final y las seis categorias de la
+rubrica de evaluacion de HENRY.
+
+Tambien se revisaron las rutas, servicios, scripts SQL,
+configuracion de Express y comandos de package.json
+para documentar el comportamiento real de la API.
+
+### 3. Decisiones técnicas adoptadas
+
+- Utilizar OpenAPI 3.0.3 en formato JSON.
+- Documentar los once endpoints REST existentes.
+- Definir esquemas reutilizables para solicitudes,
+  respuestas y errores.
+- Utilizar Swagger UI Express como dependencia
+  de produccion.
+- Validar la especificacion mediante Redocly CLI.
+- Utilizar una URL relativa para permitir el
+  funcionamiento local y posteriormente en Railway.
+- Mantener separados README.md y uso-ia.md.
+- Conservar la arquitectura y las pruebas existentes.
+- Posponer el extra credit de comentarios.
+- Mantener el despliegue para la Etapa 9.
+
+### 4. Implementación realizada
+
+Archivos creados:
+
+- documentacion/openapi.json
+- README.md
+- documentacion/evidencias/etapa-08/
+
+Archivos modificados:
+
+- app.js
+- package.json
+- package-lock.json
+- documentacion/uso-ia.md
+
+Se incorporaron dos rutas de documentacion:
+
+- GET /openapi.json
+- /api-docs/
+
+No se modificaron las rutas funcionales, los servicios,
+el modelo relacional ni las pruebas automatizadas.
+
+### 5. Validación de OpenAPI
+
+Comando utilizado:
+
+npx.cmd --yes @redocly/cli@latest lint --extends minimal documentacion/openapi.json
+
+Resultado real:
+
+- Especificacion OpenAPI 3.0.3 valida.
+- Tiempo de validacion: 42 ms.
+- Once operaciones REST documentadas.
+- Swagger UI operativo en el navegador.
+
+URL local de Swagger UI:
+
+http://localhost:3000/api-docs/
+
+URL local de la especificacion:
+
+http://localhost:3000/openapi.json
+
+### 6. Comprobaciones HTTP desde Swagger
+
+| Solicitud | Resultado |
+|---|---|
+| GET /authors | HTTP 200 |
+| GET /posts/author/1 | HTTP 200 |
+
+La primera consulta devolvio los tres autores
+originales.
+
+La segunda devolvio las dos publicaciones de Ana
+Torres, incluyendo el objeto author relacionado.
+
+Se comprobo la correspondencia entre las respuestas
+reales y la documentacion en ambas consultas.
+
+### 7. Elaboración del README
+
+Se incorporaron los siguientes apartados:
+
+- Descripcion y alcance del proyecto.
+- Tecnologias y requisitos.
+- Arquitectura y modelo relacional.
+- Instalacion y configuracion local.
+- Variables de entorno.
+- Scripts SQL de setup y seed.
+- Once endpoints REST.
+- Ejemplos de solicitudes y respuestas.
+- Validaciones y manejo de errores.
+- OpenAPI y Swagger UI.
+- Configuracion de la base de pruebas.
+- Ejecucion de las pruebas automatizadas.
+- Resultados comprobados durante la Etapa 7.
+- Registro del uso de inteligencia artificial.
+- Autoría y contexto academico.
+- Estado del despliegue.
+
+Se verifico la visualizacion del README mediante
+la vista previa Markdown de Visual Studio Code.
+
+### 8. Pruebas de regresión e integridad
+
+Se ejecuto nuevamente npm test despues de incorporar
+la documentacion interactiva.
+
+La captura final muestra las veinte pruebas de
+integracion aprobadas y el codigo de salida 0.
+
+Las ocho pruebas unitarias no aparecen en la zona
+visible de dicha captura.
+
+| Base de datos | Autores | Publicaciones |
+|---|---:|---:|
+| miniblog | 3 | 3 |
+| miniblog_test | 0 | 0 |
+
+Se verifico tambien el acceso HTTP al archivo
+OpenAPI y la conservacion de las cantidades
+originales de registros.
+
+### 9. Incidencias y correcciones
+
+Durante la instalacion de Swagger UI Express,
+npm mostro una advertencia relacionada con el
+script postinstall de @scarf/scarf.
+
+No se autorizo dicho script adicional.
+
+La instalacion finalizo con cero vulnerabilidades
+reportadas en ese momento.
+
+Git mostro una advertencia de conversion LF/CRLF.
+
+La advertencia no impidio la ejecucion de la API.
+
+### 10. Evidencias visuales
+
+- [01 - Validación OpenAPI](evidencias/etapa-08/01-validacion-openapi.png)
+- [02 - Swagger UI](evidencias/etapa-08/02-swagger-ui-endpoints.png)
+- [03 - Consulta relacionada](evidencias/etapa-08/03-swagger-consulta-relacionada.png)
+- [04 - README y documentación](evidencias/etapa-08/04-readme-documentacion.png)
+- [05 - Regresión e integridad](evidencias/etapa-08/05-regresion-integridad.png)
+
+### 11. Alcance y limitaciones
+
+La documentacion OpenAPI fue validada formalmente.
+
+Se comprobaron solicitudes representativas
+mediante Swagger UI.
+
+No se ha realizado todavia una instalacion
+independiente desde un repositorio recien clonado.
+
+La URL publica, URL interna y configuracion
+definitiva de Railway quedan pendientes para
+la Etapa 9.
+
+### 12. Commit asociado
+
+Mensaje propuesto:
+
+`docs: add OpenAPI specification, Swagger UI and README`
+
+Identificador: pendiente.
+
+### 13. Estado de la etapa
+
+- Fecha: 2 de diciembre de 2026.
+- OpenAPI: completado y validado.
+- Swagger UI: operativo.
+- README: implementado.
+- Pruebas de regresion: ejecutadas.
+- Evidencias visuales: 5/5.
+- Documentacion y commit: en proceso de cierre.
+- Deployment: pendiente para la Etapa 9.
 
 ---

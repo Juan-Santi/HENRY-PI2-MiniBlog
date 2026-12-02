@@ -1,4 +1,8 @@
 const express = require('express');
+
+const swaggerUi = require('swagger-ui-express');
+const openapi = require('./documentacion/openapi.json');
+
 const authorsRouter = require('./routes/authors');
 
 const postsRouter = require('./routes/posts');
@@ -10,6 +14,13 @@ app.use(express.json());
 app.use('/authors', authorsRouter);
 
 app.use('/posts', postsRouter);
+
+// Documentacion OpenAPI y Swagger UI
+app.get('/openapi.json', (req, res) => {
+    res.json(openapi);
+});
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {

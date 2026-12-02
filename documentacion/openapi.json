@@ -1,0 +1,1049 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API MiniBlog",
+    "version": "1.0.0",
+    "description": "Proyecto Integrador M2 de HENRY. API REST académica para administrar autores y publicaciones. No implementa autenticación. Los datos de los ejemplos son ilustrativos."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor actual (local o desplegado)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autores",
+      "description": "Gestión de autores."
+    },
+    {
+      "name": "Publicaciones",
+      "description": "Gestión de publicaciones."
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/authors": {
+      "get": {
+        "tags": [
+          "Autores"
+        ],
+        "operationId": "listAuthors",
+        "summary": "Listar autores",
+        "description": "Devuelve todos los autores ordenados por id. Si no existen autores, devuelve un array vacío.",
+        "responses": {
+          "200": {
+            "description": "Lista de autores.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Author"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "name": "Ana Torres",
+                    "email": "ana@example.com",
+                    "bio": "Desarrolladora y escritora de tecnologia.",
+                    "created_at": "2026-12-02T12:00:00.000Z"
+                  }
+                ]
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Autores"
+        ],
+        "operationId": "createAuthor",
+        "summary": "Crear autor",
+        "description": "Crea un autor con email único. El identificador y la fecha son generados por la base de datos.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Autor creado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Author"
+                },
+                "example": {
+                  "id": 1,
+                  "name": "Ana Torres",
+                  "email": "ana@example.com",
+                  "bio": "Desarrolladora y escritora de tecnologia.",
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidAuthor"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMedia"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/authors/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Autores"
+        ],
+        "operationId": "getAuthor",
+        "summary": "Consultar autor",
+        "description": "Devuelve el autor identificado por id.",
+        "responses": {
+          "200": {
+            "description": "Autor encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Author"
+                },
+                "example": {
+                  "id": 1,
+                  "name": "Ana Torres",
+                  "email": "ana@example.com",
+                  "bio": "Desarrolladora y escritora de tecnologia.",
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidId"
+          },
+          "404": {
+            "$ref": "#/components/responses/AuthorNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Autores"
+        ],
+        "operationId": "updateAuthor",
+        "summary": "Actualizar autor",
+        "description": "Reemplaza name, email y bio. Requiere name y email; si se omite bio, se guarda null. Conserva id y created_at.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Autor actualizado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Author"
+                },
+                "example": {
+                  "id": 1,
+                  "name": "Ana Torres",
+                  "email": "ana@example.com",
+                  "bio": "Desarrolladora y escritora de tecnologia.",
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidAuthorUpdate"
+          },
+          "404": {
+            "$ref": "#/components/responses/AuthorNotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMedia"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Autores"
+        ],
+        "operationId": "deleteAuthor",
+        "summary": "Eliminar autor",
+        "description": "Elimina un autor únicamente cuando no tiene publicaciones asociadas.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/AuthorDeleteConflict"
+          },
+          "404": {
+            "$ref": "#/components/responses/AuthorNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/posts": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "listPosts",
+        "summary": "Listar publicaciones",
+        "description": "Devuelve todas las publicaciones, incluso las no publicadas, ordenadas por id. Si no existen, devuelve un array vacío.",
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Post"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "author_id": 1,
+                    "title": "Primeros pasos con Express",
+                    "content": "Creacion de una API REST utilizando Express.",
+                    "published": false,
+                    "created_at": "2026-12-02T12:00:00.000Z"
+                  }
+                ]
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "createPost",
+        "summary": "Crear publicación",
+        "description": "Crea una publicación para un autor existente. Si se omite published, se almacena false.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Publicación creada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": 1,
+                  "author_id": 1,
+                  "title": "Primeros pasos con Express",
+                  "content": "Creacion de una API REST utilizando Express.",
+                  "published": false,
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidPost"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMedia"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/posts/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "getPost",
+        "summary": "Consultar publicación",
+        "description": "Devuelve la publicación identificada por id.",
+        "responses": {
+          "200": {
+            "description": "Publicación encontrada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": 1,
+                  "author_id": 1,
+                  "title": "Primeros pasos con Express",
+                  "content": "Creacion de una API REST utilizando Express.",
+                  "published": false,
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidId"
+          },
+          "404": {
+            "$ref": "#/components/responses/PostNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "updatePost",
+        "summary": "Actualizar publicación",
+        "description": "Reemplaza author_id, title, content y published. Los tres primeros son obligatorios; si se omite published se guarda false. Conserva id y created_at.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Publicación actualizada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": 1,
+                  "author_id": 1,
+                  "title": "Primeros pasos con Express",
+                  "content": "Creacion de una API REST utilizando Express.",
+                  "published": false,
+                  "created_at": "2026-12-02T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidPostUpdate"
+          },
+          "404": {
+            "$ref": "#/components/responses/PostNotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMedia"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "deletePost",
+        "summary": "Eliminar publicación",
+        "description": "Elimina una publicación existente.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidId"
+          },
+          "404": {
+            "$ref": "#/components/responses/PostNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/posts/author/{authorId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AuthorId"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "operationId": "listPostsByAuthor",
+        "summary": "Listar publicaciones por autor",
+        "description": "Devuelve publicaciones ordenadas por id, con el objeto author anidado. Si el autor existe sin publicaciones devuelve []; si no existe devuelve 404.",
+        "responses": {
+          "200": {
+            "description": "Publicaciones con detalle del autor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PostWithAuthor"
+                  }
+                },
+                "examples": {
+                  "conPublicaciones": {
+                    "value": [
+                      {
+                        "id": 1,
+                        "author_id": 1,
+                        "title": "Primeros pasos con Express",
+                        "content": "Creacion de una API REST utilizando Express.",
+                        "published": false,
+                        "created_at": "2026-12-02T12:00:00.000Z",
+                        "author": {
+                          "id": 1,
+                          "name": "Ana Torres",
+                          "email": "ana@example.com",
+                          "bio": "Desarrolladora y escritora de tecnologia.",
+                          "created_at": "2026-12-02T12:00:00.000Z"
+                        }
+                      }
+                    ]
+                  },
+                  "sinPublicaciones": {
+                    "value": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidId"
+          },
+          "404": {
+            "$ref": "#/components/responses/AuthorNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Identificador entero positivo; en la URL solo se admiten dígitos decimales.",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "example": 1
+        }
+      },
+      "AuthorId": {
+        "name": "authorId",
+        "in": "path",
+        "required": true,
+        "description": "Identificador entero positivo; en la URL solo se admiten dígitos decimales.",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "example": 1
+        }
+      }
+    },
+    "schemas": {
+      "AuthorInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Ana Torres"
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^\\s*[^\\s@\\u0000]+@[^\\s@\\u0000]+\\.[^\\s@\\u0000]+\\s*$",
+            "description": "Correo obligatorio, único entre autores. Se valida después de eliminar espacios exteriores.",
+            "example": "ana@example.com"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^[^\\u0000]*$",
+            "description": "Biografía opcional. Si se omite o es null, se almacena null. No admite caracteres nulos.",
+            "default": null,
+            "example": "Desarrolladora y escritora de tecnologia."
+          }
+        }
+      },
+      "PostInput": {
+        "type": "object",
+        "required": [
+          "author_id",
+          "title",
+          "content"
+        ],
+        "properties": {
+          "author_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 1,
+            "description": "Identificador de un autor existente."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Primeros pasos con Express"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Creacion de una API REST utilizando Express."
+          },
+          "published": {
+            "type": "boolean",
+            "default": false,
+            "description": "Si se omite, se almacena false. No admite null ni cadenas de texto.",
+            "example": false
+          }
+        }
+      },
+      "Author": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "bio",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Ana Torres"
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^\\s*[^\\s@\\u0000]+@[^\\s@\\u0000]+\\.[^\\s@\\u0000]+\\s*$",
+            "description": "Correo obligatorio, único entre autores. Se valida después de eliminar espacios exteriores.",
+            "example": "ana@example.com"
+          },
+          "bio": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^[^\\u0000]*$",
+            "description": "Biografía opcional. Si se omite o es null, se almacena null. No admite caracteres nulos.",
+            "example": "Desarrolladora y escritora de tecnologia."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fecha y hora de creación generadas por PostgreSQL.",
+            "example": "2026-12-02T12:00:00.000Z"
+          }
+        }
+      },
+      "Post": {
+        "type": "object",
+        "required": [
+          "id",
+          "author_id",
+          "title",
+          "content",
+          "published",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 1
+          },
+          "author_id": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 1,
+            "description": "Identificador de un autor existente."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Primeros pasos con Express"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+$",
+            "description": "Texto no vacío ni compuesto solamente por espacios; no admite caracteres nulos. Se eliminan espacios al inicio y al final.",
+            "example": "Creacion de una API REST utilizando Express."
+          },
+          "published": {
+            "type": "boolean",
+            "example": false
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fecha y hora de creación generadas por PostgreSQL.",
+            "example": "2026-12-02T12:00:00.000Z"
+          }
+        }
+      },
+      "PostWithAuthor": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Post"
+          },
+          {
+            "type": "object",
+            "required": [
+              "author"
+            ],
+            "properties": {
+              "author": {
+                "$ref": "#/components/schemas/Author"
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "InvalidId": {
+        "description": "Identificador inválido. Debe representar un entero positivo entre 1 y 2147483647.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "ID invalido"
+            }
+          }
+        }
+      },
+      "InvalidAuthor": {
+        "description": "Solicitud inválida: cuerpo, campos, formato del correo, caracteres inválidos o email duplicado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "datosInvalidos": {
+                "value": {
+                  "error": "El email ya existe"
+                }
+              },
+              "jsonMalformado": {
+                "value": {
+                  "error": "JSON invalido"
+                }
+              },
+              "cuerpoInvalido": {
+                "value": {
+                  "error": "El cuerpo debe ser un objeto JSON"
+                }
+              },
+              "nombre": {
+                "value": {
+                  "error": "El nombre es obligatorio"
+                }
+              },
+              "correo": {
+                "value": {
+                  "error": "El email es obligatorio"
+                }
+              },
+              "formato": {
+                "value": {
+                  "error": "El formato del email es invalido"
+                }
+              },
+              "biografia": {
+                "value": {
+                  "error": "La biografia debe ser texto"
+                }
+              },
+              "textoInvalido": {
+                "value": {
+                  "error": "El texto contiene caracteres invalidos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "InvalidAuthorUpdate": {
+        "description": "Identificador inválido o datos del autor inválidos, incluyendo email duplicado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "datosInvalidos": {
+                "value": {
+                  "error": "El email ya existe"
+                }
+              },
+              "jsonMalformado": {
+                "value": {
+                  "error": "JSON invalido"
+                }
+              },
+              "cuerpoInvalido": {
+                "value": {
+                  "error": "El cuerpo debe ser un objeto JSON"
+                }
+              },
+              "idInvalido": {
+                "value": {
+                  "error": "ID invalido"
+                }
+              },
+              "nombre": {
+                "value": {
+                  "error": "El nombre es obligatorio"
+                }
+              },
+              "correo": {
+                "value": {
+                  "error": "El email es obligatorio"
+                }
+              },
+              "formato": {
+                "value": {
+                  "error": "El formato del email es invalido"
+                }
+              },
+              "biografia": {
+                "value": {
+                  "error": "La biografia debe ser texto"
+                }
+              },
+              "textoInvalido": {
+                "value": {
+                  "error": "El texto contiene caracteres invalidos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "InvalidPost": {
+        "description": "Solicitud inválida: cuerpo, campos, tipo de published, caracteres inválidos o autor inexistente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "datosInvalidos": {
+                "value": {
+                  "error": "El autor indicado no existe"
+                }
+              },
+              "jsonMalformado": {
+                "value": {
+                  "error": "JSON invalido"
+                }
+              },
+              "cuerpoInvalido": {
+                "value": {
+                  "error": "El cuerpo debe ser un objeto JSON"
+                }
+              },
+              "autor": {
+                "value": {
+                  "error": "El author_id es invalido"
+                }
+              },
+              "titulo": {
+                "value": {
+                  "error": "El titulo es obligatorio"
+                }
+              },
+              "contenido": {
+                "value": {
+                  "error": "El contenido es obligatorio"
+                }
+              },
+              "published": {
+                "value": {
+                  "error": "Published debe ser booleano"
+                }
+              },
+              "textoInvalido": {
+                "value": {
+                  "error": "El texto contiene caracteres invalidos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "InvalidPostUpdate": {
+        "description": "Identificador inválido o datos de la publicación inválidos, incluyendo autor inexistente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "datosInvalidos": {
+                "value": {
+                  "error": "El autor indicado no existe"
+                }
+              },
+              "jsonMalformado": {
+                "value": {
+                  "error": "JSON invalido"
+                }
+              },
+              "cuerpoInvalido": {
+                "value": {
+                  "error": "El cuerpo debe ser un objeto JSON"
+                }
+              },
+              "idInvalido": {
+                "value": {
+                  "error": "ID invalido"
+                }
+              },
+              "autor": {
+                "value": {
+                  "error": "El author_id es invalido"
+                }
+              },
+              "titulo": {
+                "value": {
+                  "error": "El titulo es obligatorio"
+                }
+              },
+              "contenido": {
+                "value": {
+                  "error": "El contenido es obligatorio"
+                }
+              },
+              "published": {
+                "value": {
+                  "error": "Published debe ser booleano"
+                }
+              },
+              "textoInvalido": {
+                "value": {
+                  "error": "El texto contiene caracteres invalidos"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AuthorDeleteConflict": {
+        "description": "Identificador inválido o autor con publicaciones asociadas.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "autorConPosts": {
+                "value": {
+                  "error": "El autor tiene publicaciones asociadas"
+                }
+              },
+              "idInvalido": {
+                "value": {
+                  "error": "ID invalido"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AuthorNotFound": {
+        "description": "Autor inexistente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Autor no encontrado"
+            }
+          }
+        }
+      },
+      "PostNotFound": {
+        "description": "Publicación inexistente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Publicacion no encontrada"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "El cuerpo de la solicitud supera el límite del analizador JSON.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "El cuerpo de la solicitud es demasiado grande"
+            }
+          }
+        }
+      },
+      "UnsupportedMedia": {
+        "description": "Formato o codificación no soportados por el analizador JSON.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Formato o codificacion no soportados"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Error interno. No se exponen detalles de la excepción.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "Error interno del servidor"
+            }
+          }
+        }
+      },
+      "NoContent": {
+        "description": "Eliminación satisfactoria, sin cuerpo de respuesta."
+      }
+    }
+  }
+}
