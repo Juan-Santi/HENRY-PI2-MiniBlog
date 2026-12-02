@@ -125,7 +125,7 @@ async function remove(id) {
             fail(404, 'Autor no encontrado');
         }
     } catch (err) {
-        if (err.code === '23503') {
+        if (err.code === '23503' || err.code === '23001') {
             fail(400, 'El autor tiene publicaciones asociadas');
         }
 

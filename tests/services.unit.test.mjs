@@ -130,3 +130,35 @@ describe('Servicio de publicaciones', () => {
             .rejects.toMatchObject({ status: 404 });
     });
 });
+
+describe('Compatibilidad PostgreSQL 17 y 18', () => {
+
+    it('Controla SQLSTATE 23503 de PostgreSQL 17', async () => {
+        query.mockRejectedValueOnce(
+            Object.assign(new Error('Foreign key violation'), {
+                code: '23503'
+            })
+        );
+
+        await expect(authorsService.remove(1))
+            .rejects.toMatchObject({
+                status: 400,
+                message: 'El autor tiene publicaciones asociadas'
+            });
+    });
+
+    it('Controla SQLSTATE 23001 de PostgreSQL 18', async () => {
+        query.mockRejectedValueOnce(
+            Object.assign(new Error('Restrict violation'), {
+                code: '23001'
+            })
+        );
+
+        await expect(authorsService.remove(1))
+            .rejects.toMatchObject({
+                status: 400,
+                message: 'El autor tiene publicaciones asociadas'
+            });
+    });
+
+});
