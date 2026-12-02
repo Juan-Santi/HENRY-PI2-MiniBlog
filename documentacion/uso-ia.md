@@ -1220,11 +1220,12 @@ desde Node.js.
 
 ### 8. Commit asociado
 
-Mensaje propuesto:
+Mensaje del commit:
 
 `feat: configure and validate PostgreSQL connection pool`
 
-Identificador: pendiente.
+Identificador: d51c4f9.
+Estado: commit ejecutado y verificado correctamente.
 
 ### 9. Estado de la etapa
 
@@ -1234,6 +1235,187 @@ Identificador: pendiente.
 - Verificación básica de la API activa: satisfactoria.
 - Integración SQL de endpoints: pendiente para la Etapa 5.
 - Conexión en Railway: pendiente de despliegue.
+- Documentación y commit: completados.
+
+---
+
+# ETAPA 5 — Implementación de consultas SQL reales
+
+## Interacción 06 — Integración de la API REST con PostgreSQL
+
+Fecha: 1 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado las etapas 0, 1, 2, 3 y 4 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 5, correspondiente a la implementación de consultas SQL reales y persistencia de datos en PostgreSQL.
+
+Actualmente contamos con Node.js, Express 5.3.0, pg 8.23.1, PostgreSQL 17.12, una arquitectura modular basada en CommonJS, once endpoints REST comprobados mediante HTTP y un módulo de conexión funcional en db/pool.js.
+
+La base de datos miniblog contiene tres autores y tres publicaciones iniciales. Las credenciales están protegidas mediante variables de entorno y .gitignore.
+
+El cuarto commit ha sido ejecutado y verificado con el identificador d51c4f9.
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express, PostgreSQL y arquitectura de APIs REST, y realices las siguientes actividades:
+
+1. Revisa la arquitectura existente y los servicios de autores y publicaciones antes de modificar el código.
+2. Sustituye los arrays en memoria por consultas SQL reales mediante el módulo db/pool.js.
+3. Implementa las operaciones correspondientes a los cinco endpoints de authors y los seis endpoints de posts, conservando las rutas y los métodos HTTP establecidos.
+4. Utiliza consultas SQL parametrizadas con $1, $2 y los parámetros correspondientes para prevenir inyecciones SQL.
+5. Utiliza SELECT, INSERT, UPDATE, DELETE, RETURNING y JOIN según corresponda.
+6. Respeta los campos, tipos de datos, restricciones, valores predeterminados, claves primarias y claves foráneas definidos en setup.sql.
+7. Conserva las validaciones existentes, los códigos de estado HTTP y el formato de las respuestas JSON. Gestiona los errores de PostgreSQL necesarios para mantener la integridad de los datos.
+8. Mantén la separación de responsabilidades entre rutas, servicios y conexión a la base de datos.
+9. Configura el inicio del servidor para utilizar las variables de entorno locales y preparar su posterior despliegue en Railway.
+10. Verifica los once endpoints mediante solicitudes HTTP reales, incluyendo operaciones CRUD, consultas relacionadas y casos negativos representativos.
+11. Comprueba la persistencia de los registros después de detener y reiniciar el servidor. Contrasta los resultados obtenidos mediante la API con los registros almacenados en PostgreSQL.
+12. Elimina la dependencia de los arrays en memoria una vez comprobado que todos los endpoints funcionan correctamente con PostgreSQL.
+13. Conserva los datos iniciales y elimina únicamente los registros temporales creados durante las pruebas.
+14. Documenta las decisiones técnicas, implementaciones, pruebas, errores, correcciones y commit correspondiente.
+
+Trabajaremos paso a paso, revisando los resultados reales antes de continuar.
+
+No inventes campos, rutas, requisitos ni funcionalidades que no correspondan al alcance establecido. No modifiques innecesariamente los archivos que ya funcionan.
+
+Mantén las explicaciones claras, concisas y orientadas al aprendizaje, evitando dependencias innecesarias, tareas redundantes y complejidades injustificadas.
+
+Registra esta interacción como Interacción 06 en documentacion/uso-ia.md, incluyendo el prompt real, una síntesis de las respuestas, las decisiones adoptadas, los resultados comprobados y aproximadamente cuatro o cinco evidencias visuales representativas dentro de documentacion/evidencias/etapa-05/.
+
+No dupliques innecesariamente en la documentación el código disponible en el repositorio.
+
+No expongas contraseñas, cadenas de conexión ni otras credenciales. No consideres ninguna prueba exitosa hasta haber comprobado su ejecución.
+
+Mantén las pruebas automatizadas, la documentación OpenAPI y el despliegue para sus etapas correspondientes.
+
+Mantengamos como objetivo alcanzar el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando la seguridad, la integridad de los datos, la calidad técnica, la eficiencia y el cumplimiento del alcance obligatorio.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT orientó la migración de los servicios de autores y
+publicaciones desde arrays en memoria hacia PostgreSQL,
+conservando la arquitectura modular y los once endpoints REST.
+
+Se revisaron los archivos existentes antes de implementar
+las modificaciones y se comprobaron los resultados mediante
+consultas SQL y solicitudes HTTP reales.
+
+### 3. Decisiones técnicas adoptadas
+
+- Reutilizar el módulo db/pool.js.
+- Utilizar funciones asíncronas con async/await.
+- Implementar consultas SQL parametrizadas.
+- Utilizar SELECT, INSERT, UPDATE, DELETE y RETURNING.
+- Utilizar LEFT JOIN para las publicaciones relacionadas.
+- Conservar las rutas y los códigos HTTP existentes.
+- Gestionar los errores PostgreSQL 23505 y 23503.
+- Utilizar scripts de inicio diferenciados para desarrollo
+  local y producción.
+- Eliminar el almacenamiento anterior en memoria después
+  de verificar la migración.
+- No incorporar dependencias adicionales.
+
+### 4. Implementación realizada
+
+Archivos modificados:
+- services/authorsService.js
+- services/postsService.js
+- package.json
+
+Archivo eliminado:
+- data/store.js
+
+Se conservaron las rutas, el modelo relacional, el módulo
+de conexión y la configuración principal de Express.
+
+### 5. Pruebas y resultados reales
+
+| Comprobación | Resultado |
+|---|---|
+| Sintaxis de ambos servicios | Correcta |
+| Recuperación SQL de autores | Satisfactoria |
+| Recuperación SQL de publicaciones | Satisfactoria |
+| Endpoints GET | 5/5 |
+| Endpoints POST | 2/2 |
+| Endpoints PUT | 2/2 |
+| Endpoints DELETE | 2/2 |
+| Total endpoints HTTP | 11/11 |
+| Pruebas negativas | 9/9 |
+| Autor sin publicaciones | Array vacío |
+| Relación LEFT JOIN | Correcta |
+| Persistencia después del reinicio | Verificada |
+| Autores originales conservados | 3 |
+| Publicaciones originales conservadas | 3 |
+| Referencias a data/store en JavaScript rastreado | Ninguna |
+
+### 6. Incidencias y correcciones
+
+**Puerto 3000 ocupado**
+
+Se identificó un proceso anterior de Node.js con PID 55484.
+Se detuvo el proceso, se verificó la liberación del puerto
+y se inició el servidor actualizado mediante npm.cmd run dev.
+
+**Identificadores no consecutivos**
+
+PostgreSQL asignó los ID 12 y 8 a los primeros registros
+temporales. Se explicó el funcionamiento independiente de
+las secuencias y que estas pueden avanzar incluso cuando
+una inserción falla o se revierte.
+
+No fue necesario modificar las secuencias.
+
+**Contador de registros en PowerShell**
+
+La agrupación inicial de Invoke-RestMethod produjo un
+contador de 1 para cada colección, aunque se mostraban
+tres registros.
+
+Se corrigió la asignación de las respuestas y se confirmó
+la existencia de tres autores y tres publicaciones.
+
+### 7. Persistencia e integridad de datos
+
+Se crearon mediante HTTP los registros temporales:
+- Autor ID 13.
+- Publicación ID 9, relacionada con el autor ID 13.
+
+Se comprobó su almacenamiento mediante pgAdmin 4.
+
+Después de detener y reiniciar Node.js, ambos registros
+fueron recuperados satisfactoriamente mediante HTTP.
+
+La terminal confirmó:
+PERSISTENCIA VERIFICADA - OK.
+
+Posteriormente se eliminaron los registros temporales,
+conservando los seis registros originales.
+
+### 8. Evidencias visuales
+
+- [01 - Servicio SQL de autores](evidencias/etapa-05/01-servicio-autores-sql.png)
+- [02 - Servicio SQL de publicaciones](evidencias/etapa-05/02-servicio-publicaciones-sql.png)
+- [03 - Pruebas CRUD mediante HTTP](evidencias/etapa-05/03-pruebas-crud-sql.png)
+- [04 - Pruebas negativas e integridad](evidencias/etapa-05/04-pruebas-negativas-integridad.png)
+- [05 - Persistencia PostgreSQL](evidencias/etapa-05/05-persistencia-postgresql.png)
+
+### 9. Commit asociado
+
+Mensaje propuesto:
+
+`feat: migrate REST API services to PostgreSQL`
+
+Identificador: pendiente.
+
+### 10. Estado de la etapa
+
+- Inicio: 1 de diciembre de 2026.
+- Cierre técnico: 2 de diciembre de 2026.
+- Migración SQL: completada.
+- Once endpoints HTTP: comprobados.
+- Persistencia e integridad: verificadas.
+- Almacenamiento anterior en memoria: eliminado.
+- Evidencias visuales: 5/5.
 - Documentación y commit: en proceso de cierre.
+- Pruebas automatizadas y despliegue: pendientes para
+  sus respectivas etapas.
 
 ---

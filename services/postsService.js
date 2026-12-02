@@ -1,4 +1,4 @@
-const store = require('../data/store');
+const pool = require('../db/pool');
 
 function fail(status, message) {
     const error = new Error(message);
@@ -6,35 +6,71 @@ function fail(status, message) {
     throw error;
 }
 
-function getAll() {
-    return store.posts;
+async function getAll() {
+    const result = await pool.query(
+        'SELECT * FROM posts ORDER BY id'
+    );
+
+    return result.rows;
 }
 
-function getById(id) {
-    const post = store.posts.find(p => p.id === id);
+async function getById(id) {
+    const result = await pool.query(
+        'SELECT * FROM posts WHERE id = $1',
+        [id]
+    );
 
-    if (!post) {
+    if (result.rowCount === 0) {
         fail(404, 'Publicacion no encontrada');
     }
 
-    return post;
+    return result.rows[0];
 }
 
-function getByAuthorId(authorId) {
-    const author = store.authors.find(
-        a => a.id === authorId
+async function getByAuthorId(authorId) {
+    const result = await pool.query(
+        `SELECT p.*,
+                a.id AS related_author_id,
+                a.name AS author_name,
+                a.email AS author_email,
+                a.bio AS author_bio,
+                a.created_at AS author_created_at
+         FROM authors a
+         LEFT JOIN posts p ON p.author_id = a.id
+         WHERE a.id = $1
+         ORDER BY p.id`,
+        [authorId]
     );
 
-    if (!author) {
+    if (result.rowCount === 0) {
         fail(404, 'Autor no encontrado');
     }
 
-    return store.posts
-        .filter(p => p.author_id === authorId)
-        .map(p => ({
-            ...p,
-            author: { ...author }
-        }));
+    if (result.rows[0].id === null) {
+        return [];
+    }
+
+    return result.rows.map(row => {
+        const {
+            related_author_id,
+            author_name,
+            author_email,
+            author_bio,
+            author_created_at,
+            ...post
+        } = row;
+
+        return {
+            ...post,
+            author: {
+                id: related_author_id,
+                name: author_name,
+                email: author_email,
+                bio: author_bio,
+                created_at: author_created_at
+            }
+        };
+    });
 }
 
 function validatePost(data) {
@@ -63,14 +99,6 @@ function validatePost(data) {
         fail(400, 'Published debe ser booleano');
     }
 
-    const authorExists = store.authors.some(
-        a => a.id === author_id
-    );
-
-    if (!authorExists) {
-        fail(400, 'El autor indicado no existe');
-    }
-
     return {
         author_id,
         title: title.trim(),
@@ -79,37 +107,79 @@ function validatePost(data) {
     };
 }
 
-function create(data) {
+async function create(data) {
     const validData = validatePost(data);
 
-    const post = {
-        id: store.nextPostId++,
-        ...validData,
-        created_at: new Date().toISOString()
-    };
+    try {
+        const result = await pool.query(
+            `INSERT INTO posts
+                (author_id, title, content, published)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [
+                validData.author_id,
+                validData.title,
+                validData.content,
+                validData.published
+            ]
+        );
 
-    store.posts.push(post);
+        return result.rows[0];
+    } catch (err) {
+        if (err.code === '23503') {
+            fail(400, 'El autor indicado no existe');
+        }
 
-    return post;
+        throw err;
+    }
 }
 
-function update(id, data) {
-    const post = getById(id);
+async function update(id, data) {
+    await getById(id);
+
     const validData = validatePost(data);
 
-    Object.assign(post, validData);
+    try {
+        const result = await pool.query(
+            `UPDATE posts
+             SET author_id = $1,
+                 title = $2,
+                 content = $3,
+                 published = $4
+             WHERE id = $5
+             RETURNING *`,
+            [
+                validData.author_id,
+                validData.title,
+                validData.content,
+                validData.published,
+                id
+            ]
+        );
 
-    return post;
+        if (result.rowCount === 0) {
+            fail(404, 'Publicacion no encontrada');
+        }
+
+        return result.rows[0];
+    } catch (err) {
+        if (err.code === '23503') {
+            fail(400, 'El autor indicado no existe');
+        }
+
+        throw err;
+    }
 }
 
-function remove(id) {
-    getById(id);
-
-    const index = store.posts.findIndex(
-        p => p.id === id
+async function remove(id) {
+    const result = await pool.query(
+        'DELETE FROM posts WHERE id = $1',
+        [id]
     );
 
-    store.posts.splice(index, 1);
+    if (result.rowCount === 0) {
+        fail(404, 'Publicacion no encontrada');
+    }
 }
 
 module.exports = {

@@ -1,4 +1,4 @@
-const store = require('../data/store');
+const pool = require('../db/pool');
 
 function fail(status, message) {
     const error = new Error(message);
@@ -6,21 +6,28 @@ function fail(status, message) {
     throw error;
 }
 
-function getAll() {
-    return store.authors;
+async function getAll() {
+    const result = await pool.query(
+        'SELECT * FROM authors ORDER BY id'
+    );
+
+    return result.rows;
 }
 
-function getById(id) {
-    const author = store.authors.find(a => a.id === id);
+async function getById(id) {
+    const result = await pool.query(
+        'SELECT * FROM authors WHERE id = $1',
+        [id]
+    );
 
-    if (!author) {
+    if (result.rowCount === 0) {
         fail(404, 'Autor no encontrado');
     }
 
-    return author;
+    return result.rows[0];
 }
 
-function validateAuthor(data, id = null) {
+function validateAuthor(data) {
     const { name, email, bio } = data || {};
 
     if (typeof name !== 'string' || !name.trim()) {
@@ -35,14 +42,6 @@ function validateAuthor(data, id = null) {
         fail(400, 'La biografia debe ser texto');
     }
 
-    const duplicate = store.authors.some(
-        a => a.email === email.trim() && a.id !== id
-    );
-
-    if (duplicate) {
-        fail(400, 'El email ya existe');
-    }
-
     return {
         name: name.trim(),
         email: email.trim(),
@@ -50,45 +49,72 @@ function validateAuthor(data, id = null) {
     };
 }
 
-function create(data) {
+async function create(data) {
     const validData = validateAuthor(data);
 
-    const author = {
-        id: store.nextAuthorId++,
-        ...validData,
-        created_at: new Date().toISOString()
-    };
+    try {
+        const result = await pool.query(
+            `INSERT INTO authors (name, email, bio)
+             VALUES ($1, $2, $3)
+             RETURNING *`,
+            [validData.name, validData.email, validData.bio]
+        );
 
-    store.authors.push(author);
+        return result.rows[0];
+    } catch (err) {
+        if (err.code === '23505') {
+            fail(400, 'El email ya existe');
+        }
 
-    return author;
-}
-
-function update(id, data) {
-    const author = getById(id);
-    const validData = validateAuthor(data, id);
-
-    Object.assign(author, validData);
-
-    return author;
-}
-
-function remove(id) {
-    getById(id);
-
-    const hasPosts = store.posts.some(
-        p => p.author_id === id
-    );
-
-    if (hasPosts) {
-        fail(400, 'El autor tiene publicaciones asociadas');
+        throw err;
     }
+}
 
-    const index = store.authors.findIndex(
-        a => a.id === id
-    );
+async function update(id, data) {
+    await getById(id);
 
-    store.authors.splice(index, 1);
+    const validData = validateAuthor(data);
+
+    try {
+        const result = await pool.query(
+            `UPDATE authors
+             SET name = $1, email = $2, bio = $3
+             WHERE id = $4
+             RETURNING *`,
+            [validData.name, validData.email, validData.bio, id]
+        );
+
+        if (result.rowCount === 0) {
+            fail(404, 'Autor no encontrado');
+        }
+
+        return result.rows[0];
+    } catch (err) {
+        if (err.code === '23505') {
+            fail(400, 'El email ya existe');
+        }
+
+        throw err;
+    }
+}
+
+async function remove(id) {
+    try {
+        const result = await pool.query(
+            'DELETE FROM authors WHERE id = $1',
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            fail(404, 'Autor no encontrado');
+        }
+    } catch (err) {
+        if (err.code === '23503') {
+            fail(400, 'El autor tiene publicaciones asociadas');
+        }
+
+        throw err;
+    }
 }
 
 module.exports = {
