@@ -1568,11 +1568,11 @@ PostgreSQL ni modificar los archivos del proyecto.
 
 ### 9. Commit asociado
 
-Mensaje propuesto:
+Mensaje del commit:
 
 `feat: strengthen API validation and error handling`
 
-Identificador: pendiente.
+Identificador: a8d0efe.
 
 ### 10. Estado de la etapa
 
@@ -1582,7 +1582,257 @@ Identificador: pendiente.
 - Seguridad SQL: comprobaciones representativas satisfactorias.
 - Regresion de lectura: satisfactoria.
 - Evidencias visuales: 5/5.
-- Documentacion y commit: en proceso de cierre.
+- Documentacion y commit: completados.
 - Testing automatizado: pendiente para la Etapa 7.
+
+---
+
+# ETAPA 7 — Testing automatizado
+
+## Interacción 08 — Implementación y ejecución de pruebas automatizadas
+
+Fecha: 2 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado las etapas 0, 1, 2, 3, 4, 5 y 6 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 7, correspondiente a la implementación y ejecución de pruebas automatizadas.
+
+Actualmente contamos con Node.js, Express 5.3.0, pg 8.23.1, PostgreSQL 17.12 y una arquitectura modular basada en CommonJS.
+
+La API dispone de once endpoints REST funcionales, consultas SQL parametrizadas, persistencia de datos, validaciones de entrada y manejo global de errores.
+
+Durante las etapas anteriores hemos comprobado satisfactoriamente:
+
+- Los once endpoints REST.
+- Nueve pruebas negativas de integridad en la Etapa 5.
+- Doce pruebas de identificadores en la Etapa 6.
+- Doce pruebas de validaciones de entrada.
+- Manejo de errores HTTP 400, 404, 413, 415 y 500.
+- Persistencia después de reiniciar el servidor.
+- Conservación de los tres autores y tres publicaciones originales.
+
+El sexto commit ha sido ejecutado y verificado con el identificador a8d0efe.
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express, PostgreSQL, Vitest y testing de APIs REST, y realices las siguientes actividades:
+
+1. Revisa la arquitectura existente y la configuración actual de package.json antes de incorporar las herramientas de testing.
+
+2. Define una estrategia de pruebas automatizadas que diferencie las pruebas unitarias de las pruebas de integración.
+
+3. Evalúa la utilización de Vitest y Supertest, considerando su compatibilidad con nuestra arquitectura CommonJS y los requisitos oficiales de HENRY.
+
+4. Instala únicamente las dependencias de desarrollo necesarias.
+
+5. Organiza los archivos de pruebas dentro de una estructura clara, mantenible y coherente con el proyecto.
+
+6. Configura los scripts correspondientes en package.json para ejecutar las pruebas automatizadas.
+
+7. Implementa pruebas para las operaciones CRUD de autores y publicaciones, procurando cubrir los once endpoints REST.
+
+8. Comprueba los códigos de estado HTTP y el contenido de las respuestas JSON, incluyendo las operaciones exitosas y los casos negativos representativos.
+
+9. Incorpora pruebas de validaciones, identificadores inválidos, campos obligatorios, emails duplicados, registros inexistentes y restricciones de integridad referencial.
+
+10. Comprueba las consultas relacionadas mediante LEFT JOIN, incluyendo autores sin publicaciones.
+
+11. Verifica el manejo global de errores y la protección de información interna mediante fallos simulados cuando corresponda.
+
+12. Utiliza una estrategia de aislamiento que impida modificar o eliminar los registros originales de la base de datos miniblog. Las pruebas de integración que realicen escrituras deberán utilizar una base de datos de pruebas independiente u otro mecanismo de aislamiento técnicamente justificado.
+
+13. Evita que las pruebas dependan de identificadores autogenerados específicos, del orden accidental de ejecución o de registros temporales de ejecuciones anteriores.
+
+14. Gestiona correctamente la inicialización, limpieza y cierre de los recursos utilizados durante las pruebas, incluyendo las conexiones de PostgreSQL.
+
+15. Ejecuta la suite completa de pruebas y analiza los resultados reales, corrigiendo cualquier fallo identificado.
+
+16. Evalúa la cobertura del código cuando resulte pertinente y exista una justificación técnica. No inventes porcentajes de cobertura ni requisitos mínimos que no estén establecidos en la rúbrica oficial.
+
+17. Comprueba que las pruebas puedan ejecutarse nuevamente de manera reproducible.
+
+18. Verifica que la aplicación principal conserve su funcionamiento y sus registros originales después de ejecutar las pruebas.
+
+19. Revisa los cambios mediante git diff --check y git diff --cached --check antes de ejecutar el séptimo commit.
+
+20. Documenta las decisiones técnicas, implementaciones, comandos, resultados, errores, correcciones y commit correspondiente.
+
+Trabajaremos paso a paso, verificando los resultados reales antes de continuar.
+
+Aprovecha las pruebas manuales realizadas durante las etapas anteriores como referencia para diseñar las pruebas automatizadas, evitando reconstruir funcionalidades que ya trabajan correctamente.
+
+Antes de modificar cualquier archivo, presenta una estrategia breve de testing, indicando las herramientas, los archivos necesarios, el alcance de las pruebas y el mecanismo de aislamiento de la base de datos.
+
+No inventes campos, rutas, requisitos ni funcionalidades. Diferencia claramente las exigencias oficiales de HENRY de las recomendaciones adicionales de calidad técnica.
+
+Mantén las explicaciones claras, concisas y orientadas al aprendizaje. Prioriza la eficiencia, la calidad técnica, la seguridad y la reproducibilidad de las pruebas.
+
+Registra esta interacción como Interacción 08 en documentacion/uso-ia.md, incluyendo el prompt real, una síntesis de las respuestas, las decisiones adoptadas, los resultados comprobados y aproximadamente cuatro o cinco evidencias visuales representativas dentro de documentacion/evidencias/etapa-07/.
+
+Las evidencias visuales deberán incorporarse progresivamente durante la implementación y ejecución real de las pruebas, no solamente al finalizar la etapa.
+
+No dupliques innecesariamente el código disponible en el repositorio.
+
+No expongas credenciales ni información sensible. No consideres ninguna prueba exitosa hasta haber comprobado su ejecución.
+
+Mantén la documentación OpenAPI, el README y el despliegue en Railway para sus etapas correspondientes.
+
+Mantengamos como objetivo alcanzar el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando el cumplimiento del alcance obligatorio, la calidad técnica y la eficiencia.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT propuso una estrategia de testing automatizado
+basada en Vitest y Supertest, diferenciando las pruebas
+unitarias de las pruebas de integracion.
+
+Se aprovecho la arquitectura existente para comprobar
+los servicios y los once endpoints REST sin modificar
+innecesariamente el codigo de produccion.
+
+### 3. Decisiones técnicas adoptadas
+
+- Utilizar Vitest 5.1.2 y Supertest 7.3.2.
+- Instalar ambas herramientas como dependencias de desarrollo.
+- Conservar la arquitectura CommonJS.
+- Utilizar archivos .mjs para las pruebas.
+- Simular las consultas SQL en las pruebas unitarias.
+- Ejecutar consultas SQL reales en las pruebas de integracion.
+- Utilizar una base de datos independiente: miniblog_test.
+- Proteger las credenciales mediante .env.test y .gitignore.
+- Verificar la base de datos antes de realizar escrituras.
+- Generar registros temporales independientes por prueba.
+- Eliminar los registros temporales al finalizar cada prueba.
+- Restaurar las simulaciones y cerrar las conexiones del Pool.
+
+### 4. Implementación realizada
+
+Archivos creados:
+
+- tests/setup.mjs
+- tests/services.unit.test.mjs
+- tests/api.integration.test.mjs
+- .env.test (archivo local excluido de Git)
+
+Archivos modificados:
+
+- package.json
+- package-lock.json
+
+Se reutilizo db/setup.sql para crear las tablas en
+miniblog_test, sin ejecutar seed.sql.
+
+No fue necesario modificar los servicios, las rutas,
+el modelo relacional ni el manejo global de errores.
+
+### 5. Comandos de ejecución
+
+- npm run test:unit
+- npm run test:integration
+- npm test
+
+En el entorno Windows se utilizo npm.cmd.
+
+### 6. Pruebas y resultados reales
+
+| Grupo de pruebas | Aprobadas |
+|---|---:|
+| Servicio de autores | 4/4 |
+| Servicio de publicaciones | 4/4 |
+| API de autores | 8/8 |
+| API de publicaciones | 10/10 |
+| Manejo global de errores | 2/2 |
+| Total | 28/28 |
+
+Resultados complementarios:
+
+- Endpoints comprobados: 11/11.
+- Pruebas unitarias: 8/8.
+- Pruebas de integracion: 20/20.
+- Pruebas fallidas: 0.
+- Tasa de aprobacion: 100 %.
+- Codigo de salida de npm test: 0.
+- Reproducibilidad: comprobada.
+- Vulnerabilidades reportadas durante la instalacion: 0.
+
+Se comprobaron las operaciones CRUD, las validaciones,
+los registros inexistentes, los emails duplicados,
+la integridad referencial, las consultas relacionadas
+y el manejo global de errores.
+
+El error HTTP 500 se verifico mediante un fallo simulado.
+
+### 7. Seguridad, aislamiento e integridad
+
+La base de pruebas fue creada independientemente de
+la base principal.
+
+La conexion se verifico mediante current_database()
+antes de ejecutar las operaciones de integracion.
+
+En las comprobaciones posteriores a las pruebas
+se obtuvieron los siguientes resultados:
+
+| Base de datos | Autores | Publicaciones |
+|---|---:|---:|
+| miniblog | 3 | 3 |
+| miniblog_test | 0 | 0 |
+
+Se verificaron los identificadores originales mediante
+la API principal y la limpieza de la base de pruebas
+mediante pgAdmin.
+
+El archivo .env.test permanece excluido de Git.
+
+### 8. Incidencias y correcciones
+
+- La instalacion de dependencias se ejecuto dos veces.
+  La segunda ejecucion confirmo que estaban actualizadas.
+- Se intento crear archivos que ya existian.
+  Se conservaron los archivos existentes.
+- Se introdujo una variable de entorno en PowerShell
+  en lugar de editar .env.test. Se corrigio el procedimiento.
+- Vitest reporto inicialmente No test suite found in file
+  porque el archivo solo contenia las importaciones.
+- Se completo el codigo y se ejecutaron nuevamente
+  las ocho pruebas unitarias con resultados satisfactorios.
+- Posteriormente se ejecutaron las veinte pruebas de
+  integracion y la suite completa sin fallos.
+
+### 9. Alcance y limitaciones
+
+Se aprobaron las 28 pruebas automatizadas y se
+comprobaron los once endpoints REST.
+
+No se incorporaron herramientas adicionales de
+medicion de cobertura de codigo.
+
+El 100 % de pruebas aprobadas no representa
+necesariamente el 100 % de cobertura del codigo.
+
+### 10. Evidencias visuales
+
+- [01 - Instalación de Vitest y Supertest](evidencias/etapa-07/01-instalacion-vitest-supertest.png)
+- [02 - Base de datos de pruebas](evidencias/etapa-07/02-base-datos-pruebas.png)
+- [03 - Pruebas unitarias](evidencias/etapa-07/03-pruebas-unitarias-vitest.png)
+- [04 - Pruebas de integración](evidencias/etapa-07/04-pruebas-integracion-vitest.png)
+- [05 - Suite completa e integridad](evidencias/etapa-07/05-suite-completa-integridad.png)
+
+### 11. Commit asociado
+
+Mensaje propuesto:
+
+`test: add automated unit and integration tests`
+
+Identificador: pendiente.
+
+### 12. Estado de la etapa
+
+- Fecha: 2 de diciembre de 2026.
+- Testing unitario: completado.
+- Testing de integracion: completado.
+- Suite automatizada: 28/28 pruebas aprobadas.
+- Aislamiento e integridad: comprobados.
+- Evidencias visuales: 5/5.
+- Documentacion y commit: en proceso de cierre.
+- OpenAPI y README: pendientes para la Etapa 8.
+- Despliegue: pendiente para la Etapa 9.
 
 ---
