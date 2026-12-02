@@ -1399,11 +1399,11 @@ conservando los seis registros originales.
 
 ### 9. Commit asociado
 
-Mensaje propuesto:
+Mensaje del commit:
 
 `feat: migrate REST API services to PostgreSQL`
 
-Identificador: pendiente.
+Identificador: c0e51e6.
 
 ### 10. Estado de la etapa
 
@@ -1414,8 +1414,175 @@ Identificador: pendiente.
 - Persistencia e integridad: verificadas.
 - Almacenamiento anterior en memoria: eliminado.
 - Evidencias visuales: 5/5.
-- Documentación y commit: en proceso de cierre.
+- Documentación y commit: completados.
 - Pruebas automatizadas y despliegue: pendientes para
   sus respectivas etapas.
+
+---
+
+# ETAPA 6 — Validaciones y manejo de errores
+
+## Interacción 07 — Fortalecimiento de la seguridad y calidad de la API REST
+
+Fecha: 2 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado las etapas 0, 1, 2, 3, 4 y 5 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 6, correspondiente al fortalecimiento de las validaciones, el manejo de errores y la seguridad de la API REST.
+
+Actualmente contamos con Node.js, Express 5.3.0, pg 8.23.1, PostgreSQL 17.12 y una arquitectura modular basada en CommonJS.
+
+Los once endpoints REST funcionan mediante consultas SQL reales y parametrizadas. Hemos comprobado las operaciones CRUD, nueve pruebas negativas, las relaciones entre autores y publicaciones mediante LEFT JOIN y la persistencia de los datos después de reiniciar el servidor.
+
+El almacenamiento anterior mediante arrays ha sido eliminado. La base de datos conserva sus tres autores y tres publicaciones originales.
+
+El quinto commit ha sido ejecutado y verificado con el identificador c0e51e6.
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express, PostgreSQL, seguridad y calidad de APIs REST, y realices las siguientes actividades:
+1. Revisa las validaciones existentes en routes/authors.js, routes/posts.js, services/authorsService.js, services/postsService.js y el manejo global de errores en app.js.
+2. Identifica las validaciones ya implementadas y comprobadas, diferenciándolas de aquellas que todavía requieren mejoras.
+3. Verifica el tratamiento de identificadores inválidos, campos obligatorios, tipos de datos incorrectos, cadenas vacías, espacios en blanco, valores nulos y límites de los identificadores INTEGER de PostgreSQL.
+4. Revisa la validación del formato del correo electrónico, evitando imponer restricciones innecesarias o incompatibles con los requisitos del proyecto.
+5. Comprueba el tratamiento de cuerpos JSON inválidos, solicitudes incompletas y estructuras de datos inesperadas.
+6. Verifica la coherencia de los códigos HTTP 200, 201, 204, 400, 404 y 500, así como el formato de las respuestas JSON de error.
+7. Revisa el manejo de los errores PostgreSQL 23505 y 23503, considerando otros errores relevantes únicamente cuando exista una justificación técnica.
+8. Comprueba que los errores internos no expongan contraseñas, cadenas de conexión, consultas SQL, trazas de ejecución ni información sensible del servidor.
+9. Revisa la protección contra inyección SQL y verifica que los datos proporcionados por el cliente se procesen mediante consultas parametrizadas.
+10. Evalúa casos límite y posibles problemas de concurrencia que puedan afectar la integridad de los registros.
+11. Implementa únicamente las mejoras necesarias, conservando la arquitectura modular, los once endpoints, el modelo relacional y el comportamiento funcional previamente comprobado.
+12. Ejecuta pruebas HTTP representativas de las nuevas validaciones y comprueba que las funcionalidades existentes continúan operativas.
+13. Conserva los registros originales y elimina únicamente los registros temporales generados durante las pruebas.
+14. Prepara la aplicación para las pruebas automatizadas de la Etapa 7, sin anticipar innecesariamente su implementación.
+15. Verifica la calidad de los cambios mediante Git, incluyendo git diff --check y git diff --cached --check, antes de ejecutar el sexto commit.
+16. Documenta las decisiones técnicas, implementaciones, pruebas, errores, correcciones y commit correspondiente.
+Trabajaremos paso a paso, revisando los resultados reales antes de continuar.
+
+Antes de modificar cualquier archivo, presenta un diagnóstico breve que diferencie:
+- Validaciones existentes y comprobadas.
+- Validaciones existentes pendientes de comprobación.
+- Mejoras realmente necesarias.
+Evita duplicar validaciones, reconstruir funcionalidades que ya trabajan correctamente, instalar dependencias innecesarias o ampliar injustificadamente el alcance del proyecto.
+
+No inventes campos, rutas, requisitos ni funcionalidades. Distingue los requisitos obligatorios de HENRY de las recomendaciones adicionales de calidad técnica.
+
+Mantén las explicaciones claras, concisas y orientadas al aprendizaje, priorizando la eficiencia sin sacrificar la seguridad ni la calidad del código.
+
+Registra esta interacción como Interacción 07 en documentacion/uso-ia.md, incluyendo el prompt real, una síntesis de las respuestas, las decisiones adoptadas, los resultados comprobados y aproximadamente cuatro o cinco evidencias visuales representativas dentro de documentacion/evidencias/etapa-06/.
+
+No dupliques innecesariamente el código disponible en el repositorio.
+
+No expongas credenciales ni información sensible. No consideres ninguna prueba exitosa hasta haber comprobado su ejecución.
+
+Mantén las pruebas automatizadas, la documentación OpenAPI, el README y el despliegue en Railway para sus etapas correspondientes.
+
+Mantengamos como objetivo alcanzar el nivel EXCELENTE en las seis categorías de evaluación de HENRY, priorizando el cumplimiento del alcance obligatorio, la seguridad, la integridad de los datos, la calidad técnica y la eficiencia.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT revisó las validaciones existentes y propuso
+mejoras específicas para fortalecer la seguridad,
+la integridad y el manejo de errores de la API REST.
+
+Se conservaron la arquitectura modular, las consultas
+SQL parametrizadas y los once endpoints existentes.
+
+### 3. Decisiones técnicas adoptadas
+
+- Validar identificadores mediante cadenas de digitos
+  y limites INTEGER de PostgreSQL.
+- Rechazar formatos decimales, hexadecimales y cientificos.
+- Validar la estructura del cuerpo JSON.
+- Incorporar una validacion basica del formato del email.
+- Rechazar caracteres nulos incompatibles con PostgreSQL.
+- Controlar los mensajes de errores HTTP.
+- Ocultar informacion interna ante errores del servidor.
+- Conservar las restricciones UNIQUE y FOREIGN KEY.
+- No instalar dependencias adicionales.
+
+### 4. Implementación realizada
+
+Archivos modificados:
+- routes/authors.js
+- routes/posts.js
+- services/authorsService.js
+- services/postsService.js
+- app.js
+- package.json (correccion de espacios sobrantes)
+
+Se conservaron el modelo relacional y el modulo de
+conexion db/pool.js.
+
+### 5. Pruebas y resultados reales
+
+| Comprobación | Resultado |
+|---|---|
+| Sintaxis de archivos modificados | Correcta |
+| Validacion de identificadores | 12/12 |
+| Validaciones de autores | 6/6 |
+| Validaciones de publicaciones | 6/6 |
+| JSON malformado | HTTP 400 |
+| Cuerpo JSON demasiado grande | HTTP 413 |
+| Codificacion no soportada | HTTP 415 |
+| Ruta inexistente | HTTP 404 |
+| Almacenamiento literal de texto con apostrofe | Correcto |
+| Eliminacion del autor temporal | HTTP 204 |
+| Regresion de endpoints GET | 5/5 |
+| Fallo interno simulado | HTTP 500 |
+| Proteccion de informacion interna | Verificada |
+| Autores originales | 3/3 |
+| Publicaciones originales | 3/3 |
+
+### 6. Seguridad e integridad
+
+Se conservaron las consultas SQL parametrizadas y
+el manejo de los errores PostgreSQL 23505 y 23503.
+
+Se verifico el almacenamiento literal de texto con
+apostrofe sin alterar la consulta SQL.
+
+Se evaluaron las restricciones UNIQUE y FOREIGN KEY
+como mecanismos de integridad ante operaciones
+concurrentes. No se realizaron pruebas de carga
+ni de concurrencia simultanea.
+
+El error HTTP 500 fue comprobado mediante un fallo
+simulado en un proceso independiente, sin detener
+PostgreSQL ni modificar los archivos del proyecto.
+
+### 7. Incidencias y correcciones
+
+- Se corrigio el espacio sobrante identificado en
+  package.json durante el quinto commit.
+- Git mostro una advertencia de conversion LF/CRLF
+  correspondiente al entorno Windows.
+- Se eliminaron los registros temporales utilizados
+  durante las pruebas de esta etapa.
+
+### 8. Evidencias visuales
+
+- [01 - Implementación y sintaxis](evidencias/etapa-06/01-implementacion-validaciones-errores.png)
+- [02 - Validación de identificadores](evidencias/etapa-06/02-validacion-identificadores-http.png)
+- [03 - Validaciones de entrada](evidencias/etapa-06/03-validaciones-entrada-http.png)
+- [04 - Manejo de errores y seguridad](evidencias/etapa-06/04-manejo-errores-seguridad.png)
+- [05 - Regresión e integridad final](evidencias/etapa-06/05-regresion-integridad-final.png)
+
+### 9. Commit asociado
+
+Mensaje propuesto:
+
+`feat: strengthen API validation and error handling`
+
+Identificador: pendiente.
+
+### 10. Estado de la etapa
+
+- Fecha: 2 de diciembre de 2026.
+- Validaciones: completadas.
+- Manejo global de errores: verificado.
+- Seguridad SQL: comprobaciones representativas satisfactorias.
+- Regresion de lectura: satisfactoria.
+- Evidencias visuales: 5/5.
+- Documentacion y commit: en proceso de cierre.
+- Testing automatizado: pendiente para la Etapa 7.
 
 ---

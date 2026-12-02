@@ -74,12 +74,16 @@ async function getByAuthorId(authorId) {
 }
 
 function validatePost(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        fail(400, 'El cuerpo debe ser un objeto JSON');
+    }
+
     const {
         author_id,
         title,
         content,
         published = false
-    } = data || {};
+    } = data;
 
     if (!Number.isInteger(author_id) ||
         author_id <= 0 ||
@@ -97,6 +101,10 @@ function validatePost(data) {
 
     if (typeof published !== 'boolean') {
         fail(400, 'Published debe ser booleano');
+    }
+
+    if (title.includes('\0') || content.includes('\0')) {
+        fail(400, 'El texto contiene caracteres invalidos');
     }
 
     return {

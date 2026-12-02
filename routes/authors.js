@@ -6,7 +6,14 @@ const router = express.Router();
 function parseId(value) {
     const id = Number(value);
 
-    if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
+    if (
+        typeof value !== 'string' ||
+        value.length === 0 ||
+        /[^0-9]/.test(value) ||
+        !Number.isInteger(id) ||
+        id <= 0 ||
+        id > 2147483647
+    ) {
         const error = new Error('ID invalido');
         error.status = 400;
         throw error;

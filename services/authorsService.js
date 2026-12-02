@@ -28,7 +28,11 @@ async function getById(id) {
 }
 
 function validateAuthor(data) {
-    const { name, email, bio } = data || {};
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        fail(400, 'El cuerpo debe ser un objeto JSON');
+    }
+
+    const { name, email, bio } = data;
 
     if (typeof name !== 'string' || !name.trim()) {
         fail(400, 'El nombre es obligatorio');
@@ -38,8 +42,20 @@ function validateAuthor(data) {
         fail(400, 'El email es obligatorio');
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        fail(400, 'El formato del email es invalido');
+    }
+
     if (bio != null && typeof bio !== 'string') {
         fail(400, 'La biografia debe ser texto');
+    }
+
+    if (
+        [name, email, bio].some(
+            value => typeof value === 'string' && value.includes('\0')
+        )
+    ) {
+        fail(400, 'El texto contiene caracteres invalidos');
     }
 
     return {
