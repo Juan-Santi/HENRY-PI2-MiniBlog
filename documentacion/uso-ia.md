@@ -2125,7 +2125,7 @@ Mensaje propuesto:
 
 `docs: add OpenAPI specification, Swagger UI and README`
 
-Identificador: pendiente.
+Identificador: 89db6c3.
 
 ### 13. Estado de la etapa
 
@@ -2135,7 +2135,1005 @@ Identificador: pendiente.
 - README: implementado.
 - Pruebas de regresion: ejecutadas.
 - Evidencias visuales: 5/5.
-- Documentacion y commit: en proceso de cierre.
+- Documentacion y commit: completados.
 - Deployment: pendiente para la Etapa 9.
+
+---
+
+# ETAPA 9 — Deployment en Railway, GitHub y entrega final
+
+## Interacción 10 — Despliegue y auditoría definitiva
+
+Fecha: 2 de diciembre de 2026.
+
+### 1. Prompt real del estudiante
+
+Habiendo completado satisfactoriamente las etapas 0, 1, 2, 3, 4, 5, 6, 7 y 8 de mi Proyecto Integrador M2 — API MiniBlog de HENRY, quiero iniciar la Etapa 9, correspondiente al despliegue de la aplicación en Railway, la publicación del repositorio en GitHub, la auditoría técnica final y la entrega definitiva del proyecto.
+
+Nuestro objetivo es alcanzar el nivel EXCELENTE en las seis categorías de la rúbrica oficial de evaluación de HENRY y aspirar a una calificación de 10/10, sin incorporar funcionalidades innecesarias ni comprometer la estabilidad del proyecto.
+
+### 1. Estado actual comprobado
+
+Actualmente contamos con:
+
+- Node.js v26.13.1.
+- Express 5.3.0.
+- pg 8.23.1.
+- PostgreSQL 17.12.
+- Vitest 5.1.2.
+- Supertest 7.3.2.
+- Arquitectura modular basada en CommonJS.
+- OpenAPI 3.0.3.
+- Swagger UI Express.
+- README.md con documentación técnica y configuración local.
+- Archivo .env.example.
+- Archivo .gitignore.
+- Scripts SQL db/setup.sql y db/seed.sql.
+- Once endpoints REST funcionales.
+- Consultas SQL reales y parametrizadas.
+- Validaciones de entrada y middleware global de errores.
+- Relación 1:N entre autores y publicaciones.
+- Consultas relacionadas mediante LEFT JOIN.
+- Ocho pruebas unitarias y veinte pruebas de integración aprobadas durante la Etapa 7.
+- Suite completa de 28 pruebas automatizadas ejecutable mediante npm test.
+- Base de datos independiente miniblog_test.
+- Conservación de los tres autores y tres publicaciones originales en miniblog.
+- OpenAPI validado satisfactoriamente mediante Redocly CLI.
+- Swagger UI operativo en el entorno local.
+- Solicitudes HTTP comprobadas desde Swagger UI.
+- Documentación progresiva del uso de inteligencia artificial.
+- Evidencias visuales reales de las etapas desarrolladas.
+
+Durante la Etapa 8 se ejecutaron pruebas de regresión con código de salida 0, se comprobaron las veinte pruebas de integración y se verificó la conservación de las cantidades originales de registros.
+
+La ejecución individual de las ocho pruebas unitarias de regresión no aparece en las evidencias finales de dicha etapa, por lo que debemos obtener una confirmación completa durante la auditoría final.
+
+El octavo commit fue ejecutado satisfactoriamente y el repositorio quedó limpio al finalizarlo.
+
+### 2. Historial Git verificado
+
+| N.º | Commit | Descripción |
+|---|---|---|
+| 01 | df57991 | Planificación inicial y documentación de IA |
+| 02 | 4ae448a | Diseño e implementación del modelo relacional |
+| 03 | c6059f4 | Implementación de la API REST en memoria |
+| 04 | d51c4f9 | Conexión y configuración del Pool PostgreSQL |
+| 05 | c0e51e6 | Migración de servicios a PostgreSQL |
+| 06 | a8d0efe | Validaciones y manejo de errores |
+| 07 | 1c1fe42 | Pruebas unitarias y de integración |
+| 08 | 89db6c3 | OpenAPI, Swagger UI y README |
+
+La rama actual es main.
+
+### 3. Requisitos oficiales de evaluación
+
+Hemos revisado las capturas originales de la consigna, el entregable final y la rúbrica oficial de HENRY.
+
+Debemos cumplir las seis categorías:
+
+1. **API REST — Correctitud y consistencia:** todos los endpoints funcionales, uso consistente de métodos HTTP, códigos de estado apropiados y respuestas JSON claras.
+
+2. **Modelado y persistencia en PostgreSQL:** esquema relacional correctamente definido, restricciones adecuadas, relación funcional entre autores y publicaciones, scripts setup y seed, y persistencia sin inconsistencias.
+
+3. **Integración Express + PostgreSQL:** utilización de Pool, consultas parametrizadas, async/await, organización de servicios, separación de responsabilidades y manejo adecuado de errores de base de datos.
+
+4. **Validaciones y manejo de errores:** validaciones completas y consistentes, campos obligatorios, unicidad de email y manejo centralizado de errores con semántica HTTP correcta.
+
+5. **Testing automatizado:** mínimo seis pruebas automatizadas, ejecutables mediante npm, que cubran los flujos CRUD principales, operaciones exitosas y casos de error relevantes.
+
+6. **Documentación y Deployment:** archivo OpenAPI funcional, README completo y reproducible, instrucciones de configuración y ejecución, pruebas, .env.example, despliegue correctamente configurado en Railway y URL pública operativa.
+
+La entrega definitiva consiste en presentar el enlace al repositorio de GitHub mediante la plataforma de HENRY.
+
+La implementación de una entidad comments corresponde a un extra credit opcional y no forma parte del alcance obligatorio que estamos cerrando.
+
+### 4. Actividades de la Etapa 9
+
+Necesito que actúes como desarrollador senior especializado en Node.js, Express, PostgreSQL, Git, GitHub, Railway, deployment, seguridad, testing y documentación técnica.
+
+Realiza las siguientes actividades:
+
+#### A. Auditoría previa al despliegue
+
+1. Revisa el estado actual del repositorio, la rama main, los ocho commits existentes y la estructura del proyecto.
+
+2. Comprueba que package.json, package-lock.json, app.js, server.js, db/pool.js y .env.example sean compatibles con el despliegue.
+
+3. Verifica que la aplicación utilice correctamente process.env.PORT y que el servidor pueda recibir conexiones externas en Railway.
+
+4. Comprueba que la conexión PostgreSQL permita utilizar DATABASE_URL sin exponer las credenciales.
+
+5. Verifica la compatibilidad de la versión de Node.js y las dependencias con el entorno de ejecución de Railway.
+
+6. Revisa las variables de entorno, las reglas de .gitignore y el historial Git para reducir el riesgo de publicar archivos confidenciales.
+
+7. Comprueba que .env, .env.test, node_modules y otros archivos privados o innecesarios no estén rastreados por Git.
+
+8. Evita modificar los componentes que ya funcionan correctamente, salvo que identifiques una necesidad técnica real y comprobable.
+
+#### B. Publicación del repositorio en GitHub
+
+9. Comprueba si existe un repositorio remoto asociado antes de crear uno nuevo.
+
+10. Configura el repositorio GitHub correspondiente a HENRY-PI2-MiniBlog, conservando el historial local existente y la rama main.
+
+11. Verifica que la visibilidad y los permisos del repositorio permitan su revisión por parte del evaluador.
+
+12. Antes de publicar el repositorio, revisa que el código, la documentación y las evidencias no expongan credenciales ni información sensible.
+
+13. Realiza la configuración del remote y la publicación inicial mediante Git, evitando sobrescribir el historial existente o utilizar comandos destructivos.
+
+14. Comprueba desde GitHub que estén disponibles el código fuente, los scripts SQL, el README, OpenAPI, las pruebas automatizadas, el archivo .env.example y la documentación del uso de IA.
+
+#### C. Configuración de Railway
+
+15. Consulta la documentación oficial y actualizada de Railway antes de indicar los pasos de configuración.
+
+16. Verifica el acceso a la cuenta de Railway, las condiciones del plan disponible, los créditos y los posibles costos del despliegue, sin asumir que el servicio es gratuito.
+
+17. No contrates planes, suscripciones ni servicios de pago sin mi autorización expresa.
+
+18. Crea o configura el proyecto Railway utilizando el repositorio GitHub correspondiente.
+
+19. Aprovisiona un servicio PostgreSQL independiente dentro del proyecto Railway.
+
+20. Configura el servicio Node.js y su conexión al servicio PostgreSQL mediante las variables de referencia proporcionadas por Railway.
+
+21. Utiliza preferentemente la conexión privada entre los servicios de aplicación y base de datos.
+
+22. Evita exponer públicamente las credenciales de PostgreSQL, contraseñas, cadenas de conexión completas o tokens.
+
+23. Comprueba la configuración del proceso de build, las dependencias de producción, el comando npm start y la asignación dinámica del puerto.
+
+24. Revisa los logs de construcción y ejecución para identificar y resolver cualquier error real.
+
+#### D. Inicialización de PostgreSQL en Railway
+
+25. Define un procedimiento seguro para conectarse a la base de datos de Railway y ejecutar db/setup.sql y db/seed.sql.
+
+26. Verifica la base de datos de destino antes de ejecutar cualquier operación de escritura.
+
+27. Comprueba si las tablas existen antes de ejecutar el script de creación.
+
+28. Ejecuta setup y seed de manera controlada, evitando duplicar registros o sobrescribir información existente.
+
+29. No incorpores la ejecución automática e indiscriminada de setup.sql o seed.sql en cada inicio o despliegue del servidor.
+
+30. Verifica la creación de authors y posts, sus restricciones, claves primarias, claves foráneas, índices y relación 1:N.
+
+31. Comprueba la existencia de los datos iniciales de demostración en Railway.
+
+32. Mantén completamente separadas las bases de datos local, de pruebas y desplegada.
+
+#### E. Verificación pública de la aplicación
+
+33. Genera o configura el dominio público del servicio Node.js mediante Railway.
+
+34. Comprueba que la URL pública utilice HTTPS y responda correctamente.
+
+35. Verifica los once endpoints REST existentes:
+
+**Autores:**
+
+- GET /authors
+- GET /authors/{id}
+- POST /authors
+- PUT /authors/{id}
+- DELETE /authors/{id}
+
+**Publicaciones:**
+
+- GET /posts
+- GET /posts/{id}
+- GET /posts/author/{authorId}
+- POST /posts
+- PUT /posts/{id}
+- DELETE /posts/{id}
+
+36. Diseña un flujo de comprobación CRUD en producción utilizando exclusivamente registros temporales de prueba.
+
+37. Utiliza los identificadores reales devueltos por la API durante las operaciones de creación.
+
+38. Comprueba las respuestas HTTP exitosas y casos representativos de error, incluyendo registros inexistentes, datos inválidos, emails duplicados e integridad referencial.
+
+39. Verifica la consulta de publicaciones por autor y la estructura del objeto author relacionado.
+
+40. Comprueba la persistencia real de los registros después de un reinicio o redeployment controlado, si puede realizarse de manera segura.
+
+41. Elimina únicamente los registros temporales generados durante las verificaciones.
+
+42. Comprueba que los registros iniciales permanezcan disponibles.
+
+43. Verifica el acceso público a Swagger UI mediante /api-docs/ y a la especificación mediante /openapi.json.
+
+44. Comprueba que Swagger UI realice solicitudes al servidor público correcto y no dependa de localhost.
+
+45. No presentes ninguna URL pública como operativa hasta verificar su funcionamiento real.
+
+#### F. Testing y reproducibilidad final
+
+46. Ejecuta nuevamente las 28 pruebas automatizadas mediante npm test en el entorno local de pruebas.
+
+47. Comprueba individualmente los resultados de las ocho pruebas unitarias y veinte pruebas de integración, así como el código de salida 0.
+
+48. No ejecutes la suite automatizada contra la base de datos pública de Railway.
+
+49. Comprueba que miniblog_test conserva cero autores y cero publicaciones después de las pruebas.
+
+50. Verifica que la base local miniblog conserva sus registros originales.
+
+51. Realiza una comprobación desde un repositorio recién clonado, en una carpeta independiente, utilizando las instrucciones del README.
+
+52. Verifica que npm ci permita instalar las dependencias a partir de package-lock.json.
+
+53. Comprueba la configuración de variables de entorno, los requisitos de base de datos, el inicio del servidor y la ejecución de pruebas siguiendo la documentación.
+
+54. Evita reutilizar una base existente de manera que pueda sobrescribir registros o interferir con la aplicación principal.
+
+55. Si alguna comprobación de reproducibilidad no puede realizarse, documenta expresamente la limitación y no la presentes como verificada.
+
+#### G. Actualización definitiva del README
+
+56. Actualiza README.md con la información real del despliegue:
+
+- Configuración del proyecto Railway.
+- Servicio Node.js.
+- Servicio PostgreSQL.
+- Variables de entorno necesarias.
+- Procedimiento de inicialización del modelo relacional.
+- Comando de inicio.
+- URL interna o referencia privada del servicio, sin credenciales.
+- URL pública definitiva de la API.
+- URL pública de Swagger UI.
+- URL pública de OpenAPI.
+- Ejemplos de solicitudes HTTP.
+- Instrucciones de instalación y ejecución local.
+- Configuración y ejecución de pruebas.
+- Resultados finales comprobados.
+- Limitaciones de seguridad y alcance académico.
+- Enlace relativo al registro del uso de IA.
+
+57. Elimina las referencias que indican que el despliegue está pendiente únicamente cuando haya sido realizado y verificado.
+
+58. Mantén explícito que la API es académica y no implementa autenticación ni autorización.
+
+59. No utilices datos personales reales en los registros de demostración.
+
+#### H. Auditoría técnica frente a la rúbrica oficial
+
+60. Realiza una revisión final de las seis categorías de evaluación de HENRY, contrastando cada requisito con evidencias y resultados reales.
+
+61. Prepara una matriz de cumplimiento que diferencie:
+
+- Requisito oficial.
+- Implementación realizada.
+- Evidencia verificable.
+- Resultado comprobado.
+- Observaciones o limitaciones.
+- Nivel de cumplimiento estimado.
+
+62. Revisa especialmente la sexta categoría, Documentación y Deployment, asegurando que la documentación sea completa, reproducible y que la URL pública sea funcional.
+
+63. Identifica posibles incumplimientos, errores, contradicciones o riesgos antes de realizar la entrega.
+
+64. No declares garantizada una calificación de 10/10. Nuestra evaluación debe estar sustentada en la rúbrica, y la calificación definitiva corresponde a HENRY.
+
+#### I. Documentación, evidencias y cierre de Git
+
+65. Registra esta interacción como Interacción 10 en documentacion/uso-ia.md.
+
+66. Incorpora el prompt real, una síntesis de las respuestas, las decisiones técnicas, las implementaciones realizadas, las pruebas, los resultados, los errores, las correcciones y las limitaciones identificadas.
+
+67. Crea la carpeta documentacion/evidencias/etapa-09/.
+
+68. Conserva aproximadamente cinco evidencias visuales representativas, obtenidas progresivamente durante el desarrollo:
+
+- Evidencia 01: repositorio GitHub publicado.
+- Evidencia 02: servicios Railway y PostgreSQL correctamente configurados.
+- Evidencia 03: aplicación desplegada y solicitudes HTTP públicas verificadas.
+- Evidencia 04: Swagger UI público y funcionamiento de la documentación.
+- Evidencia 05: auditoría final, pruebas automatizadas y verificación de integridad.
+
+Si es necesario, incorpora evidencias adicionales que demuestren requisitos importantes, sin duplicar innecesariamente las capturas.
+
+69. No captures ni publiques contraseñas, tokens, cadenas de conexión completas ni credenciales.
+
+70. Revisa los cambios mediante git diff --check y git diff --cached --check antes del commit de cierre.
+
+71. Realiza el noveno commit descriptivo correspondiente al despliegue y la documentación final.
+
+72. Registra el identificador real del commit en uso-ia.md.
+
+73. Si se requiere un commit documental adicional para incorporar el identificador del noveno commit, realízalo de forma transparente, sin modificar ni fabricar el historial Git.
+
+74. Sincroniza los cambios definitivos con GitHub mediante git push.
+
+75. Comprueba que el repositorio local y el remoto estén sincronizados y que no existan cambios pendientes.
+
+76. Verifica que los cambios finales publicados no hayan afectado el despliegue en Railway.
+
+#### J. Entrega definitiva en HENRY
+
+77. Comprueba que el enlace definitivo al repositorio GitHub sea correcto y accesible al evaluador.
+
+78. Realiza una última verificación de la URL pública de Railway, Swagger UI, README y documentación del uso de IA.
+
+79. Prepara un checklist final de entrega basado exclusivamente en los requisitos oficiales.
+
+80. Guíame para presentar el enlace al repositorio en la plataforma de HENRY y comprobar que la entrega haya sido registrada correctamente.
+
+No declares que la entrega se ha realizado hasta que exista una confirmación real de la plataforma.
+
+### 5. Metodología de trabajo
+
+Antes de modificar archivos o configurar servicios externos, presenta una estrategia breve y ordenada que incluya:
+
+- Estado actual y comprobaciones pendientes.
+- Requisitos oficiales de la última etapa.
+- Arquitectura de despliegue prevista.
+- Configuración de GitHub.
+- Configuración de Railway y PostgreSQL.
+- Variables de entorno.
+- Inicialización segura de la base de datos.
+- Verificación pública de endpoints.
+- Testing y reproducibilidad.
+- Actualización documental.
+- Auditoría y entrega definitiva.
+
+Trabajaremos paso a paso, comprobando los resultados reales antes de continuar.
+
+Prioriza la eficiencia, dado que la ventana de entrega de HENRY ya está abierta.
+
+Evita repetir comprobaciones innecesarias, pero no omitas verificaciones indispensables para garantizar una entrega técnicamente correcta.
+
+Consulta fuentes oficiales actualizadas cuando existan dudas relacionadas con Railway, GitHub, Node.js, PostgreSQL o las herramientas utilizadas.
+
+No inventes versiones, configuraciones, comandos, funcionalidades, campos, rutas, resultados de pruebas, URLs, identificadores de commits ni requisitos de evaluación.
+
+No utilices comandos destructivos sobre Git o PostgreSQL.
+
+No expongas información confidencial.
+
+No fabriques evidencias.
+
+No incorpores funcionalidades adicionales que puedan comprometer la estabilidad o retrasar la entrega.
+
+Mantén diferenciados los requisitos obligatorios de HENRY y las recomendaciones adicionales de calidad técnica.
+
+Nuestro objetivo no es únicamente conseguir que la aplicación funcione, sino entregar un proyecto completo, estable, mantenible, reproducible, correctamente documentado y desplegado, con evidencia verificable de cada etapa de desarrollo.
+
+Cerremos este Proyecto Integrador M2 — API MiniBlog cumpliendo íntegramente los criterios obligatorios y aspirando al nivel EXCELENTE en las seis categorías de evaluación de HENRY.
+
+### 2. Respuesta de la IA (síntesis)
+
+ChatGPT propuso una estrategia de despliegue basada
+en GitHub, Railway, PostgreSQL y la verificacion
+integral de la aplicacion.
+
+Se priorizo el cumplimiento de las seis categorias
+de evaluacion de HENRY, la seguridad de las
+credenciales, la persistencia de los datos y la
+reproducibilidad del proyecto.
+
+Durante el proceso se identificaron incidencias
+reales que fueron analizadas, corregidas y
+verificadas progresivamente.
+
+### 3. Decisiones técnicas adoptadas
+
+- Conservar la arquitectura modular CommonJS.
+- Mantener el historial de desarrollo mediante Git.
+- Crear inicialmente un repositorio privado en GitHub.
+- Autorizar Railway exclusivamente para MiniBlog.
+- Utilizar el plan Trial de Railway.
+- Aprovisionar un servicio PostgreSQL independiente.
+- Utilizar DATABASE_URL mediante una referencia privada.
+- Mantener separados los entornos local, testing y Railway.
+- Ejecutar setup.sql y seed.sql de manera controlada.
+- Generar un dominio publico HTTPS para la API.
+- Mantener Swagger UI disponible publicamente.
+- Verificar los once endpoints mediante registros temporales.
+- Incorporar compatibilidad con PostgreSQL 17 y 18.
+- Agregar dos pruebas unitarias de regresion.
+- Realizar un commit independiente para la correccion.
+- Comprobar la reproducibilidad desde un repositorio clonado.
+- No incorporar funcionalidades adicionales innecesarias.
+
+### 4. Publicación en GitHub
+
+Repositorio:
+
+https://github.com/Juan-Santi/HENRY-PI2-MiniBlog
+
+Rama principal: main.
+
+Se conservaron los ocho commits correspondientes
+al desarrollo previo al despliegue.
+
+Se configuro origin y se realizo el primer push
+satisfactoriamente.
+
+El repositorio se mantuvo inicialmente privado
+para proteger la informacion de las evidencias.
+
+El acceso definitivo del evaluador debe comprobarse
+antes de realizar la entrega en HENRY.
+
+### 5. Configuración de Railway
+
+Proyecto: dependable-intuition.
+
+Entorno: production.
+
+Servicios:
+
+- HENRY-PI2-MiniBlog.
+- Postgres.
+
+Configuracion comprobada:
+
+| Componente | Resultado |
+|---|---|
+| Node.js | v26.13.1 |
+| PostgreSQL desplegado | 18.7 |
+| PostgreSQL local | 17.12 |
+| Plan | Trial |
+| Credito inicial | USD 5.00 |
+| Comando de inicio | npm start |
+| Puerto desplegado | 8080 |
+| Conexion PostgreSQL | Red privada |
+| Variable de conexion | DATABASE_URL |
+| Almacenamiento | Volumen persistente |
+| Protocolo publico | HTTPS |
+
+Se utilizo la siguiente referencia entre servicios:
+
+`${{Postgres.DATABASE_URL}}`
+
+No se incorporaron contraseñas ni cadenas de
+conexion completas en los archivos del repositorio.
+
+No se contrato un plan de pago durante esta etapa.
+
+### 6. Inicialización de PostgreSQL
+
+Se verifico la conexion efectiva mediante el Pool
+de PostgreSQL desde la consola de Railway.
+
+Host privado:
+
+postgres.railway.internal
+
+Base de datos: railway.
+
+Antes de ejecutar los scripts se comprobo que
+las tablas authors y posts no existian.
+
+Se ejecutaron de manera controlada:
+
+- db/setup.sql
+- db/seed.sql
+
+Resultados:
+
+- SETUP SQL - OK.
+- SEED SQL - OK.
+- Dos tablas creadas.
+- Tres autores iniciales.
+- Tres publicaciones iniciales.
+
+Posteriormente se verificaron las restricciones,
+claves primarias, clave foranea, ON DELETE RESTRICT
+e indices mediante consultas de solo lectura.
+
+Los scripts no se ejecutan automaticamente
+durante cada inicio o redeployment.
+
+### 7. URLs del proyecto desplegado
+
+Repositorio GitHub:
+
+https://github.com/Juan-Santi/HENRY-PI2-MiniBlog
+
+URL publica base:
+
+https://henry-pi2-miniblog-production.up.railway.app
+
+Autores:
+
+https://henry-pi2-miniblog-production.up.railway.app/authors
+
+Publicaciones:
+
+https://henry-pi2-miniblog-production.up.railway.app/posts
+
+Swagger UI:
+
+https://henry-pi2-miniblog-production.up.railway.app/api-docs/
+
+OpenAPI:
+
+https://henry-pi2-miniblog-production.up.railway.app/openapi.json
+
+Referencia interna de la aplicacion:
+
+henry-pi2-miniblog.railway.internal
+
+Referencia interna de PostgreSQL:
+
+postgres.railway.internal
+
+La disponibilidad publica fue comprobada durante
+esta etapa. Su continuidad depende de los recursos
+y condiciones del servicio Railway.
+
+### 8. Incidencias, diagnósticos y correcciones
+
+#### 8.1. Railway no encontraba el repositorio
+
+Problema:
+
+Railway mostraba No results found al buscar el
+repositorio privado de GitHub.
+
+Correccion:
+
+Se instalo y autorizo Railway App utilizando
+Only select repositories y seleccionando
+exclusivamente HENRY-PI2-MiniBlog.
+
+Resultado:
+
+Repositorio reconocido y despliegue iniciado.
+
+#### 8.2. Pegado de comandos en la consola
+
+Problema:
+
+Ctrl + V generaba el caracter de control ^V
+en lugar de pegar el comando.
+
+Correccion:
+
+Se utilizo Ctrl + Shift + V y, cuando fue
+necesario, se restablecio la consola.
+
+Resultado:
+
+Ejecucion satisfactoria de comandos.
+
+#### 8.3. Node.js no reconocido en la consola
+
+Error:
+
+node: command not found
+
+Diagnostico:
+
+El ejecutable de Node.js no estaba disponible
+directamente en el PATH de la consola interactiva.
+
+Correccion:
+
+mise exec -- node --version
+
+Se utilizo mise exec para ejecutar los comandos
+de conexion e inicializacion de PostgreSQL.
+
+Resultado:
+
+Node.js v26.13.1 identificado y conexion privada
+a PostgreSQL comprobada.
+
+#### 8.4. Incompatibilidad entre PostgreSQL 17 y 18
+
+Durante la primera auditoria CRUD publica se
+detecto que DELETE /authors/{id}, cuando el autor
+tenia publicaciones asociadas, devolvia HTTP 500
+en lugar de HTTP 400.
+
+La base de datos impidio correctamente la
+eliminacion gracias a ON DELETE RESTRICT.
+
+Diagnostico:
+
+El entorno local utilizaba PostgreSQL 17.12
+y Railway utilizaba PostgreSQL 18.7.
+
+La documentacion oficial de PostgreSQL 18
+identifica un cambio en el codigo SQLSTATE
+para las violaciones de restricciones RESTRICT.
+
+Referencia:
+
+https://www.postgresql.org/docs/18/release-18.html
+
+El servicio de autores solamente contemplaba
+el codigo 23503.
+
+La diferencia de versiones y el comportamiento
+observado fueron consistentes con el cambio
+documentado a SQLSTATE 23001.
+
+Correccion manual implementada:
+
+```javascript
+if (err.code === '23503' || err.code === '23001') {
+    fail(400, 'El autor tiene publicaciones asociadas');
+}
+```
+
+Archivo modificado:
+
+services/authorsService.js
+
+Se incorporaron dos pruebas unitarias adicionales
+en tests/services.unit.test.mjs para comprobar
+ambos codigos SQLSTATE mediante simulaciones.
+
+Resultados:
+
+- Diez pruebas unitarias aprobadas.
+- Veinte pruebas de integracion aprobadas.
+- Treinta pruebas automatizadas aprobadas.
+- Codigo de salida 0.
+
+Commit correctivo:
+
+bfa7621
+
+Mensaje:
+
+fix: support PostgreSQL 18 restrict violation
+
+Se publico el commit en GitHub y Railway realizo
+el redeployment satisfactoriamente.
+
+Se repitio el mismo bloque de auditoria publica
+sin modificar sus condiciones de evaluacion.
+
+Resultado definitivo:
+
+- HTTP 400 en lugar de HTTP 500.
+- Once endpoints publicos verificados.
+- Integridad referencial comprobada.
+- Registros temporales eliminados.
+- Datos originales conservados.
+- Codigo de salida 0.
+
+El SQLSTATE concreto emitido por el servidor
+durante el primer fallo no fue capturado
+directamente. La correccion quedo validada
+mediante pruebas unitarias y la repeticion
+satisfactoria de la auditoria en PostgreSQL 18.
+
+#### 8.5. Sintaxis de Node.js en PowerShell
+
+Problema:
+
+La transmision de codigo mediante node -e
+produjo un error de sintaxis relacionado con
+la interpretacion de comillas en PowerShell.
+
+Correccion:
+
+Se utilizo un bloque here-string enviado
+a Node.js mediante una tuberia.
+
+Resultado:
+
+Consultas de integridad ejecutadas correctamente.
+
+#### 8.6. Carga de datos en la base de verificación
+
+Durante la comprobacion de reproducibilidad,
+las tablas existian pero inicialmente contenian
+cero registros.
+
+Se reviso la ejecucion de seed.sql y se ejecuto
+el script sobre la base miniblog_verificacion.
+
+Resultado:
+
+Tres autores y tres publicaciones comprobados.
+
+#### 8.7. Autenticación PostgreSQL
+
+Error:
+
+28P01
+
+Durante la configuracion del repositorio clonado
+se produjo un fallo de autenticacion.
+
+Correccion:
+
+Se reutilizo la configuracion local valida,
+modificando exclusivamente la base de datos
+y el puerto de la copia independiente.
+
+Resultado:
+
+CONEXION VERIFICADA - OK.
+
+La API clonada inicio correctamente en el
+puerto 3001.
+
+### 9. Auditoría pública de la API
+
+Se verificaron las once operaciones REST
+contra el servidor desplegado en Railway.
+
+| Metodo | Endpoint | Resultado |
+|---|---|---:|
+| GET | /authors | 200 |
+| GET | /authors/{id} | 200 |
+| POST | /authors | 201 |
+| PUT | /authors/{id} | 200 |
+| DELETE | /authors/{id} | 204 |
+| GET | /posts | 200 |
+| GET | /posts/{id} | 200 |
+| POST | /posts | 201 |
+| PUT | /posts/{id} | 200 |
+| DELETE | /posts/{id} | 204 |
+| GET | /posts/author/{authorId} | 200 |
+
+Tambien se comprobaron:
+
+- Email duplicado.
+- Nombre obligatorio.
+- Identificadores invalidos.
+- Recursos inexistentes.
+- Autor existente sin publicaciones.
+- Publicaciones con autor inexistente.
+- Integridad referencial.
+- Estructura del autor relacionado.
+- Eliminacion controlada de registros temporales.
+- Conservacion de los registros originales.
+
+Se compararon los datos existentes antes y
+despues de la auditoria.
+
+Resultado:
+
+AUDITORIA PUBLICA - OK.
+
+INTEGRIDAD FINAL - OK.
+
+Codigo de salida: 0.
+
+### 10. Testing automatizado final
+
+| Grupo de pruebas | Aprobadas |
+|---|---:|
+| Unitarias originales | 8/8 |
+| Compatibilidad PostgreSQL 17 y 18 | 2/2 |
+| Integracion | 20/20 |
+| Total | 30/30 |
+
+La suite completa se ejecuto mediante npm test.
+
+Se utilizaron exclusivamente las bases locales
+autorizadas para las pruebas automatizadas.
+
+No se ejecuto la suite de testing contra
+PostgreSQL de Railway.
+
+El 100 % de pruebas aprobadas no representa
+un 100 % de cobertura del codigo.
+
+### 11. Integridad y persistencia de datos
+
+Comprobaciones realizadas durante la etapa:
+
+| Base de datos | Autores | Publicaciones |
+|---|---:|---:|
+| miniblog | 3 | 3 |
+| miniblog_test | 0 | 0 |
+| railway | 3 | 3 |
+| miniblog_verificacion | 3 | 3 |
+
+Los registros iniciales de Railway continuaron
+disponibles despues del redeployment correctivo.
+
+Se mantuvo la separacion entre los entornos.
+
+Después de ejecutar las 30 pruebas automatizadas
+desde el repositorio clonado, se verificó nuevamente
+la base miniblog_test mediante consultas de solo lectura.
+
+Resultado final:
+- Autores: 0.
+- Publicaciones: 0.
+- INTEGRIDAD FINAL - OK.
+
+Se confirmó la ausencia de registros residuales.
+
+### 12. Reproducibilidad desde GitHub
+
+Se clono el repositorio en una carpeta independiente:
+
+HENRY-PI2-MiniBlog-verificacion
+
+Commit recuperado:
+
+bfa7621
+
+Comprobaciones satisfactorias:
+
+- Clonacion desde GitHub.
+- Instalacion mediante npm ci.
+- Cero vulnerabilidades reportadas durante la instalacion.
+- Creacion de miniblog_verificacion.
+- Ejecucion de setup.sql y seed.sql.
+- Configuracion de variables de entorno.
+- Conexion efectiva con PostgreSQL.
+- Inicio de la aplicacion en el puerto 3001.
+- Consulta de autores y publicaciones.
+- Visualizacion de Swagger UI.
+- Ejecucion de las treinta pruebas automatizadas.
+
+Resultados del testing desde el repositorio clonado:
+
+| Grupo | Resultado |
+|---|---:|
+| Unitarias | 10/10 |
+| Integracion | 20/20 |
+| Total | 30/30 |
+| Codigo de salida | 0 |
+
+La aplicacion clonada utilizo una base independiente.
+
+Para las pruebas automatizadas se reutilizo la
+base local miniblog_test, destinada exclusivamente
+a testing, sin ejecutar pruebas simultaneas.
+
+Se comprobo la reproducibilidad del codigo
+publicado en el commit bfa7621.
+
+### 13. Actualización definitiva del README
+
+Se actualizo README.md incorporando:
+
+- URLs publicas e internas.
+- Configuracion real de Railway.
+- Conexion privada a PostgreSQL.
+- Procedimiento de inicializacion.
+- Compatibilidad PostgreSQL 17 y 18.
+- Treinta pruebas automatizadas aprobadas.
+- Reproducibilidad desde GitHub.
+- Incidencias y correcciones relevantes.
+- Limitaciones de seguridad.
+- Condiciones de disponibilidad del despliegue.
+
+Se conservaron las instrucciones de instalacion,
+arquitectura, modelo relacional, endpoints,
+ejemplos JSON y documentacion OpenAPI.
+
+### 14. Matriz de cumplimiento de la rúbrica
+
+| Categoria | Implementacion y resultado | Nivel estimado |
+|---|---|---|
+| API REST: correctitud y consistencia | 11 endpoints funcionales en local y Railway | Excelente |
+| Modelado y persistencia PostgreSQL | Modelo relacional, restricciones, indices y persistencia comprobados | Excelente |
+| Integracion Express + PostgreSQL | Pool, consultas parametrizadas, servicios modulares y conexion privada | Excelente |
+| Validaciones y manejo de errores | Casos positivos y negativos, middleware centralizado y correccion PostgreSQL 18 | Excelente |
+| Testing automatizado | 30 pruebas aprobadas frente a las 6 requeridas | Excelente |
+| Documentacion y Deployment | README, OpenAPI, Swagger UI, Railway y reproducibilidad comprobada | Excelente |
+
+La matriz representa una evaluacion tecnica interna
+basada en los requisitos oficiales y los resultados
+obtenidos.
+
+La calificacion definitiva corresponde a HENRY.
+
+El acceso del evaluador al repositorio y la
+confirmacion de entrega permanecen pendientes
+hasta completar el cierre definitivo.
+
+### 15. Evidencias visuales
+
+#### GitHub e infraestructura
+
+- [01 - Repositorio GitHub publicado](evidencias/etapa-09/01-github-repositorio-publicado.png)
+- [02A - Consola Railway](evidencias/etapa-09/02a-consola-railway.png)
+- [02B - Conexion privada PostgreSQL](evidencias/etapa-09/02b-conexion-privada-postgresql.png)
+- [02C - Incidencia Node.js](evidencias/etapa-09/02c-incidencia-node-consola.png)
+- [02D - Inicializacion PostgreSQL](evidencias/etapa-09/02d-inicializacion-postgresql-railway.png)
+- [02E - Networking Railway](evidencias/etapa-09/02e-networking-railway.png)
+
+#### Auditoría pública e incidencia técnica
+
+- [03A - API publica autores](evidencias/etapa-09/03a-api-publica-autores.png)
+- [03B - Verificacion publica inicial](evidencias/etapa-09/03b-verificacion-publica-inicial.png)
+- [03C - Incidencia HTTP 500](evidencias/etapa-09/03c-incidencia-crud-http500.png)
+- [03D - Diagnostico PostgreSQL 18](evidencias/etapa-09/03d-diagnostico-postgresql18.png)
+- [03E - Correccion y pruebas de compatibilidad](evidencias/etapa-09/03e-correccion-pruebas-compatibilidad.png)
+- [03F - Regresion de 30 pruebas](evidencias/etapa-09/03f-regresion-30-pruebas.png)
+- [03G - Commit correctivo y GitHub](evidencias/etapa-09/03g-commit-correctivo-github.png)
+- [03H - Redeployment correctivo](evidencias/etapa-09/03h-redeployment-correctivo-railway.png)
+- [03I - Auditoria publica exitosa](evidencias/etapa-09/03i-auditoria-publica-exitosa.png)
+
+#### Documentación pública y reproducibilidad
+
+- [04 - Swagger UI publico](evidencias/etapa-09/04-swagger-ui-publico-railway.png)
+- [04A - Swagger publico HTTP 200](evidencias/etapa-09/04a-swagger-publico-http200.png)
+- [05A - API clonada](evidencias/etapa-09/05a-reproducibilidad-api-clonada.png)
+- [05B - Testing desde repositorio clonado](evidencias/etapa-09/05b-reproducibilidad-30-pruebas.png)
+
+Se incorporaron evidencias adicionales a las cinco
+inicialmente previstas debido a las incidencias
+reales encontradas durante el despliegue.
+
+### 16. Alcance y limitaciones
+
+- La API tiene finalidad academica.
+- No implementa autenticacion ni autorizacion.
+- No utiliza datos personales reales.
+- No se implemento el extra credit de comentarios.
+- No se midio cobertura porcentual del codigo.
+- No se realizaron pruebas de carga.
+- La disponibilidad de Railway depende del plan
+  contratado y los recursos disponibles.
+- La revision de privacidad de las evidencias
+  y el acceso del evaluador deben confirmarse
+  antes de la entrega definitiva.
+
+### 17. Participación del estudiante y uso de IA
+
+El estudiante dirigio los requisitos, reviso las
+propuestas tecnicas, implemento manualmente
+correcciones en el codigo y ejecuto las pruebas
+y verificaciones.
+
+ChatGPT colaboro en la planificacion, diagnostico,
+propuesta de soluciones, preparacion de bloques
+de auditoria, testing y documentacion.
+
+Las incidencias no fueron ocultadas. Se registraron
+los errores, sus posibles causas, las correcciones
+aplicadas y los resultados obtenidos.
+
+Las decisiones se validaron progresivamente
+mediante ejecuciones reales.
+
+### 18. Commits de la etapa
+
+Noveno commit:
+
+bfa7621
+
+fix: support PostgreSQL 18 restrict violation
+
+Decimo commit:
+
+Mensaje propuesto:
+
+docs: finalize Railway deployment and project documentation
+
+Identificador: pendiente.
+
+### 19. Estado final de la etapa
+
+- Fecha: 2 de diciembre de 2026.
+- GitHub: repositorio publicado.
+- Railway: despliegue operativo.
+- PostgreSQL: inicializado y verificado.
+- API publica: 11/11 endpoints comprobados.
+- Testing unitario: 10/10 pruebas aprobadas.
+- Testing de integración: 20/20 pruebas aprobadas.
+- Testing total: 30/30 pruebas aprobadas.
+- OpenAPI y Swagger UI: operativos.
+- Compatibilidad PostgreSQL 17 y 18: verificada.
+- Reproducibilidad desde GitHub: comprobada.
+- README definitivo: actualizado.
+- Registro del uso de IA: actualizado.
+- Matriz de cumplimiento: incorporada.
+- Evidencias visuales: incorporadas, pendientes de    revisión final.
+- Cierre documental: en verificación final.
+- Decimo commit: pendiente.
+- Sincronizacion definitiva: pendiente.
+- Acceso del evaluador: pendiente.
+- Entrega en HENRY: pendiente.
 
 ---
