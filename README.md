@@ -8,7 +8,7 @@ API desplegada en Railway y verificada el 2 de diciembre de 2026. El repositorio
 - Swagger UI: https://henry-pi2-miniblog-production.up.railway.app/api-docs/
 - OpenAPI JSON: https://henry-pi2-miniblog-production.up.railway.app/openapi.json
 - Resultados verificados: 11 operaciones REST comprobadas en Railway y 30/30 pruebas automatizadas aprobadas en el entorno local y en una copia recién clonada.
-El repositorio es privado; su acceso requiere autorización del propietario. La disponibilidad de la API depende del servicio y del crédito o plan vigente de Railway.
+El repositorio es público y permite consultar el código fuente, la documentación, las evidencias y el historial de commits sin autorización previa. La disponibilidad de la API depende del servicio y del crédito o plan vigente de Railway.; su acceso requiere autorización del propietario. La disponibilidad de la API depende del servicio y del crédito o plan vigente de Railway.
 Objetivo y alcance
 Implementar operaciones CRUD persistentes, una relación de uno a muchos entre autores y publicaciones, validaciones de entrada, manejo centralizado de errores, pruebas automatizadas y documentación OpenAPI. La API ofrece once operaciones REST. No incluye frontend, autenticación ni el extra credit de comentarios.
 Tecnologías y requisitos
