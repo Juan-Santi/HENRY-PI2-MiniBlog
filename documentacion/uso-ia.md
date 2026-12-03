@@ -3097,43 +3097,57 @@ aplicadas y los resultados obtenidos.
 Las decisiones se validaron progresivamente
 mediante ejecuciones reales.
 
+
 ### 18. Commits de la etapa
 
-Noveno commit:
+#### Commit 09 — Corrección de compatibilidad
 
-bfa7621
+- Identificador: bfa7621
+- Mensaje: fix: support PostgreSQL 18 restrict violation
+- Estado: completado y publicado en GitHub.
 
-fix: support PostgreSQL 18 restrict violation
+#### Commit 10 — Documentación definitiva
 
-Decimo commit:
+- Identificador: 72525bc
+- Mensaje: docs: finalize Railway deployment and project documentation
+- Estado: completado.
+- Archivos incorporados: 21.
+- Evidencias visuales: 19.
 
-Mensaje propuesto:
+#### Commit 11 — Cierre documental definitivo
 
-docs: finalize Railway deployment and project documentation
+- Mensaje: docs: record final project closure
+- Estado: completado.
+- Identificador disponible en el historial de Git.
+- Alcance: exclusivamente documental.
 
-Identificador: pendiente.
+El proyecto comprende diez etapas, numeradas
+del 0 al 9, y once commits.
 
 ### 19. Estado final de la etapa
 
 - Fecha: 2 de diciembre de 2026.
-- GitHub: repositorio publicado.
-- Railway: despliegue operativo.
+- API REST: 11/11 endpoints comprobados.
 - PostgreSQL: inicializado y verificado.
-- API publica: 11/11 endpoints comprobados.
-- Testing unitario: 10/10 pruebas aprobadas.
-- Testing de integración: 20/20 pruebas aprobadas.
-- Testing total: 30/30 pruebas aprobadas.
-- OpenAPI y Swagger UI: operativos.
+- Railway: despliegue operativo.
+- Testing unitario: 10/10.
+- Testing de integración: 20/20.
+- Testing total: 30/30.
 - Compatibilidad PostgreSQL 17 y 18: verificada.
+- OpenAPI y Swagger UI: operativos.
 - Reproducibilidad desde GitHub: comprobada.
+- Integridad de datos: verificada.
+- Registros residuales en testing: 0.
 - README definitivo: actualizado.
-- Registro del uso de IA: actualizado.
+- Registro de IA: completado.
 - Matriz de cumplimiento: incorporada.
-- Evidencias visuales: incorporadas, pendientes de    revisión final.
-- Cierre documental: en verificación final.
-- Decimo commit: pendiente.
-- Sincronizacion definitiva: pendiente.
-- Acceso del evaluador: pendiente.
-- Entrega en HENRY: pendiente.
+- Evidencias de la Etapa 9: 19.
+- Archivos privados de entorno: excluidos de Git.
+- Cierre documental: completado.
+- Historial de desarrollo: 11 commits.
+
+La sincronización definitiva, la revisión de
+privacidad, el acceso del evaluador y la entrega
+en HENRY corresponden al cierre de publicación.
 
 ---
